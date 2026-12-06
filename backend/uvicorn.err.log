@@ -1,0 +1,8 @@
+INFO:     Started server process [20636]
+INFO:     Waiting for application startup.
+2026-12-06 13:03:21,736 INFO app.db.neo4j_client Neo4j driver created for bolt://localhost:7687
+2026-12-06 13:03:21,740 INFO app CyberGraph AI 1.0.0 started (Neo4j bolt://localhost:7687, Ollama http://localhost:11434)
+INFO:     Application startup complete.
+ERROR:    [Errno 13] error while attempting to bind on address ('127.0.0.1', 8000): [winerror 10013] an attempt was made to access a socket in a way forbidden by its access permissions
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.

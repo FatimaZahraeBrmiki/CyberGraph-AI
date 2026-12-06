@@ -1,0 +1,677 @@
+{
+  "generated_at": "2026-12-06T10:38:30.234848+00:00",
+  "seed": 20261203,
+  "passed": true,
+  "checks": 55,
+  "failed_checks": 0,
+  "details": [
+    {
+      "kind": "CVE",
+      "id": "CVE-2021-4125",
+      "ok": true,
+      "detail": {
+        "nvd_record": true,
+        "description_match": true,
+        "source_ok": true,
+        "kev_status_match": true,
+        "epss_match": true,
+        "epss_expected": 0.01568,
+        "epss_actual": 0.01568
+      }
+    },
+    {
+      "kind": "CVE",
+      "id": "CVE-2014-0722",
+      "ok": true,
+      "detail": {
+        "nvd_record": true,
+        "description_match": true,
+        "source_ok": true,
+        "kev_status_match": true,
+        "epss_match": true,
+        "epss_expected": 0.01949,
+        "epss_actual": 0.01949
+      }
+    },
+    {
+      "kind": "CVE",
+      "id": "CVE-2021-45046",
+      "ok": true,
+      "detail": {
+        "nvd_record": true,
+        "description_match": true,
+        "source_ok": true,
+        "kev_status_match": true,
+        "epss_match": true,
+        "epss_expected": 0.99978,
+        "epss_actual": 0.99978
+      }
+    },
+    {
+      "kind": "CVE",
+      "id": "CVE-2021-44228",
+      "ok": true,
+      "detail": {
+        "nvd_record": true,
+        "description_match": true,
+        "source_ok": true,
+        "kev_status_match": true,
+        "epss_match": true,
+        "epss_expected": 0.99999,
+        "epss_actual": 0.99999
+      }
+    },
+    {
+      "kind": "CVE",
+      "id": "CVE-2026-85656",
+      "ok": true,
+      "detail": {
+        "nvd_record": true,
+        "description_match": true,
+        "source_ok": true,
+        "kev_status_match": true,
+        "epss_match": true,
+        "epss_expected": 0.01121,
+        "epss_actual": 0.01121
+      }
+    },
+    {
+      "kind": "CVE",
+      "id": "CVE-2026-34481",
+      "ok": true,
+      "detail": {
+        "nvd_record": true,
+        "description_match": true,
+        "source_ok": true,
+        "kev_status_match": true,
+        "epss_match": true,
+        "epss_expected": 0.00717,
+        "epss_actual": 0.00717
+      }
+    },
+    {
+      "kind": "CVE",
+      "id": "CVE-2026-59272",
+      "ok": true,
+      "detail": {
+        "nvd_record": true,
+        "description_match": true,
+        "source_ok": true,
+        "kev_status_match": true,
+        "epss_match": true,
+        "epss_expected": 0.00217,
+        "epss_actual": 0.00217
+      }
+    },
+    {
+      "kind": "CVE",
+      "id": "CVE-2022-23307",
+      "ok": true,
+      "detail": {
+        "nvd_record": true,
+        "description_match": true,
+        "source_ok": true,
+        "kev_status_match": true,
+        "epss_match": true,
+        "epss_expected": 0.54411,
+        "epss_actual": 0.54411
+      }
+    },
+    {
+      "kind": "CVE",
+      "id": "CVE-2026-49844",
+      "ok": true,
+      "detail": {
+        "nvd_record": true,
+        "description_match": true,
+        "source_ok": true,
+        "kev_status_match": true,
+        "epss_match": true,
+        "epss_expected": 0.00573,
+        "epss_actual": 0.00573
+      }
+    },
+    {
+      "kind": "CVE",
+      "id": "CVE-2019-17571",
+      "ok": true,
+      "detail": {
+        "nvd_record": true,
+        "description_match": true,
+        "source_ok": true,
+        "kev_status_match": true,
+        "epss_match": true,
+        "epss_expected": 0.6906,
+        "epss_actual": 0.6906
+      }
+    },
+    {
+      "kind": "CWE",
+      "id": "CWE-597",
+      "ok": true,
+      "detail": {
+        "name": "Use of Wrong Operator in String Comparison",
+        "source_name": "Use of Wrong Operator in String Comparison",
+        "name_match": true,
+        "source_url": "https://cwe.mitre.org/data/definitions/597.html"
+      }
+    },
+    {
+      "kind": "CWE",
+      "id": "CWE-344",
+      "ok": true,
+      "detail": {
+        "name": "Use of Invariant Value in Dynamically Changing Context",
+        "source_name": "Use of Invariant Value in Dynamically Changing Context",
+        "name_match": true,
+        "source_url": "https://cwe.mitre.org/data/definitions/344.html"
+      }
+    },
+    {
+      "kind": "CWE",
+      "id": "CWE-103",
+      "ok": true,
+      "detail": {
+        "name": "Struts: Incomplete validate() Method Definition",
+        "source_name": "Struts: Incomplete validate() Method Definition",
+        "name_match": true,
+        "source_url": "https://cwe.mitre.org/data/definitions/103.html"
+      }
+    },
+    {
+      "kind": "CWE",
+      "id": "CWE-207",
+      "ok": true,
+      "detail": {
+        "name": "Observable Behavioral Discrepancy With Equivalent Products",
+        "source_name": "Observable Behavioral Discrepancy With Equivalent Products",
+        "name_match": true,
+        "source_url": "https://cwe.mitre.org/data/definitions/207.html"
+      }
+    },
+    {
+      "kind": "CWE",
+      "id": "CWE-1106",
+      "ok": true,
+      "detail": {
+        "name": "Insufficient Use of Symbolic Constants",
+        "source_name": "Insufficient Use of Symbolic Constants",
+        "name_match": true,
+        "source_url": "https://cwe.mitre.org/data/definitions/1106.html"
+      }
+    },
+    {
+      "kind": "CAPEC",
+      "id": "CAPEC-111",
+      "ok": true,
+      "detail": {
+        "name": "JSON Hijacking (aka JavaScript Hijacking)",
+        "source_name": "JSON Hijacking (aka JavaScript Hijacking)",
+        "name_match": true,
+        "source_url": "https://capec.mitre.org/data/definitions/111.html"
+      }
+    },
+    {
+      "kind": "CAPEC",
+      "id": "CAPEC-544",
+      "ok": true,
+      "detail": {
+        "name": "Counterfeit Organizations",
+        "source_name": "Counterfeit Organizations",
+        "name_match": true,
+        "source_url": "https://capec.mitre.org/data/definitions/544.html"
+      }
+    },
+    {
+      "kind": "CAPEC",
+      "id": "CAPEC-121",
+      "ok": true,
+      "detail": {
+        "name": "Exploit Non-Production Interfaces",
+        "source_name": "Exploit Non-Production Interfaces",
+        "name_match": true,
+        "source_url": "https://capec.mitre.org/data/definitions/121.html"
+      }
+    },
+    {
+      "kind": "CAPEC",
+      "id": "CAPEC-116",
+      "ok": true,
+      "detail": {
+        "name": "Excavation",
+        "source_name": "Excavation",
+        "name_match": true,
+        "source_url": "https://capec.mitre.org/data/definitions/116.html"
+      }
+    },
+    {
+      "kind": "CAPEC",
+      "id": "CAPEC-530",
+      "ok": true,
+      "detail": {
+        "name": "Provide Counterfeit Component",
+        "source_name": "Provide Counterfeit Component",
+        "name_match": true,
+        "source_url": "https://capec.mitre.org/data/definitions/530.html"
+      }
+    },
+    {
+      "kind": "Technique",
+      "id": "T1596.004",
+      "ok": true,
+      "detail": {
+        "name": "CDNs",
+        "source_name": "CDNs",
+        "name_match": true,
+        "source_url": "https://attack.mitre.org/techniques/T1596/004"
+      }
+    },
+    {
+      "kind": "Technique",
+      "id": "T1036.011",
+      "ok": true,
+      "detail": {
+        "name": "Overwrite Process Arguments",
+        "source_name": "Overwrite Process Arguments",
+        "name_match": true,
+        "source_url": "https://attack.mitre.org/techniques/T1036/011"
+      }
+    },
+    {
+      "kind": "Technique",
+      "id": "T1218",
+      "ok": true,
+      "detail": {
+        "name": "System Binary Proxy Execution",
+        "source_name": "System Binary Proxy Execution",
+        "name_match": true,
+        "source_url": "https://attack.mitre.org/techniques/T1218"
+      }
+    },
+    {
+      "kind": "Technique",
+      "id": "T1675",
+      "ok": true,
+      "detail": {
+        "name": "ESXi Administration Command",
+        "source_name": "ESXi Administration Command",
+        "name_match": true,
+        "source_url": "https://attack.mitre.org/techniques/T1675"
+      }
+    },
+    {
+      "kind": "Technique",
+      "id": "T1497.003",
+      "ok": true,
+      "detail": {
+        "name": "Time Based Checks",
+        "source_name": "Time Based Checks",
+        "name_match": true,
+        "source_url": "https://attack.mitre.org/techniques/T1497/003"
+      }
+    },
+    {
+      "kind": "HAS_WEAKNESS",
+      "id": "CVE-2022-23307->CWE-502",
+      "ok": true,
+      "detail": {
+        "declared_in_nvd": [
+          "CWE-502"
+        ],
+        "source": "NVD",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "HAS_WEAKNESS",
+      "id": "CVE-2022-24818->CWE-20",
+      "ok": true,
+      "detail": {
+        "declared_in_nvd": [
+          "CWE-20",
+          "CWE-917"
+        ],
+        "source": "NVD",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "HAS_WEAKNESS",
+      "id": "CVE-2022-0070->CWE-269",
+      "ok": true,
+      "detail": {
+        "declared_in_nvd": [
+          "CWE-250",
+          "CWE-269"
+        ],
+        "source": "NVD",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "HAS_WEAKNESS",
+      "id": "CVE-2021-3100->CWE-250",
+      "ok": true,
+      "detail": {
+        "declared_in_nvd": [
+          "CWE-250",
+          "CWE-269"
+        ],
+        "source": "NVD",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "HAS_WEAKNESS",
+      "id": "CVE-2019-17571->CWE-502",
+      "ok": true,
+      "detail": {
+        "declared_in_nvd": [
+          "CWE-502"
+        ],
+        "source": "NVD",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "EXPLOITED_BY",
+      "id": "CWE-200->CAPEC-287",
+      "ok": true,
+      "detail": {
+        "declared_in": [
+          "CAPEC",
+          "CWE"
+        ],
+        "source": "MITRE CWE+CAPEC",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "EXPLOITED_BY",
+      "id": "CWE-300->CAPEC-613",
+      "ok": true,
+      "detail": {
+        "declared_in": [
+          "CAPEC",
+          "CWE"
+        ],
+        "source": "MITRE CWE+CAPEC",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "EXPLOITED_BY",
+      "id": "CWE-80->CAPEC-32",
+      "ok": true,
+      "detail": {
+        "declared_in": [
+          "CAPEC",
+          "CWE"
+        ],
+        "source": "MITRE CWE+CAPEC",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "EXPLOITED_BY",
+      "id": "CWE-667->CAPEC-25",
+      "ok": true,
+      "detail": {
+        "declared_in": [
+          "CAPEC",
+          "CWE"
+        ],
+        "source": "MITRE CWE+CAPEC",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "EXPLOITED_BY",
+      "id": "CWE-312->CAPEC-37",
+      "ok": true,
+      "detail": {
+        "declared_in": [
+          "CAPEC",
+          "CWE"
+        ],
+        "source": "MITRE CWE+CAPEC",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "MAPS_TO",
+      "id": "CAPEC-562->T1080",
+      "ok": true,
+      "detail": {
+        "declared_in": [
+          "CAPEC"
+        ],
+        "source": "MITRE CAPEC",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "MAPS_TO",
+      "id": "CAPEC-55->T1110.002",
+      "ok": true,
+      "detail": {
+        "declared_in": [
+          "CAPEC"
+        ],
+        "source": "MITRE CAPEC",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "MAPS_TO",
+      "id": "CAPEC-640->T1574.013",
+      "ok": true,
+      "detail": {
+        "declared_in": [
+          "CAPEC"
+        ],
+        "source": "MITRE CAPEC",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "MAPS_TO",
+      "id": "CAPEC-141->T1557.002",
+      "ok": true,
+      "detail": {
+        "declared_in": [
+          "CAPEC"
+        ],
+        "source": "MITRE CAPEC",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "MAPS_TO",
+      "id": "CAPEC-545->T1005",
+      "ok": true,
+      "detail": {
+        "declared_in": [
+          "CAPEC"
+        ],
+        "source": "MITRE CAPEC",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "MITIGATED_BY",
+      "id": "T1195.002->M1051",
+      "ok": true,
+      "detail": {
+        "source": "MITRE ATT&CK",
+        "confidence": "official",
+        "evidence_present": true
+      }
+    },
+    {
+      "kind": "MITIGATED_BY",
+      "id": "T1053.006->M1018",
+      "ok": true,
+      "detail": {
+        "source": "MITRE ATT&CK",
+        "confidence": "official",
+        "evidence_present": true
+      }
+    },
+    {
+      "kind": "MITIGATED_BY",
+      "id": "T1689->M1042",
+      "ok": true,
+      "detail": {
+        "source": "MITRE ATT&CK",
+        "confidence": "official",
+        "evidence_present": true
+      }
+    },
+    {
+      "kind": "MITIGATED_BY",
+      "id": "T1072->M1018",
+      "ok": true,
+      "detail": {
+        "source": "MITRE ATT&CK",
+        "confidence": "official",
+        "evidence_present": true
+      }
+    },
+    {
+      "kind": "MITIGATED_BY",
+      "id": "T1071.002->M1031",
+      "ok": true,
+      "detail": {
+        "source": "MITRE ATT&CK",
+        "confidence": "official",
+        "evidence_present": true
+      }
+    },
+    {
+      "kind": "USED_BY",
+      "id": "T1005->G0001",
+      "ok": true,
+      "detail": {
+        "source": "MITRE ATT&CK",
+        "confidence": "official",
+        "evidence_present": true
+      }
+    },
+    {
+      "kind": "USED_BY",
+      "id": "T1053.005->G0032",
+      "ok": true,
+      "detail": {
+        "source": "MITRE ATT&CK",
+        "confidence": "official",
+        "evidence_present": true
+      }
+    },
+    {
+      "kind": "USED_BY",
+      "id": "T1482->G1046",
+      "ok": true,
+      "detail": {
+        "source": "MITRE ATT&CK",
+        "confidence": "official",
+        "evidence_present": true
+      }
+    },
+    {
+      "kind": "USED_BY",
+      "id": "T1657->G1032",
+      "ok": true,
+      "detail": {
+        "source": "MITRE ATT&CK",
+        "confidence": "official",
+        "evidence_present": true
+      }
+    },
+    {
+      "kind": "USED_BY",
+      "id": "T1029->G0126",
+      "ok": true,
+      "detail": {
+        "source": "MITRE ATT&CK",
+        "confidence": "official",
+        "evidence_present": true
+      }
+    },
+    {
+      "kind": "AFFECTS",
+      "id": "CVE-2026-34479->pkg:maven/org.apache.logging.log4j/log4j-core",
+      "ok": true,
+      "detail": {
+        "osv_id": "GHSA-h383-gmxw-35v2",
+        "osv_cve_declared": true,
+        "package_names": [
+          "org.apache.logging.log4j:log4j-core",
+          "pkg:maven/org.apache.logging.log4j/log4j-core"
+        ],
+        "source": "OSV",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "AFFECTS",
+      "id": "CVE-2019-17571->pkg:maven/org.zenframework.z8.dependencies.commons/log4j-1.2.17",
+      "ok": true,
+      "detail": {
+        "osv_id": "GHSA-2qrg-x229-3v8q",
+        "osv_cve_declared": true,
+        "package_names": [
+          "org.zenframework.z8.dependencies.commons:log4j-1.2.17",
+          "pkg:maven/org.zenframework.z8.dependencies.commons/log4j-1.2.17"
+        ],
+        "source": "OSV",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "AFFECTS",
+      "id": "CVE-2021-45105->pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2",
+      "ok": true,
+      "detail": {
+        "osv_id": "GHSA-p6xc-xr62-6r2g",
+        "osv_cve_declared": true,
+        "package_names": [
+          "org.ops4j.pax.logging:pax-logging-log4j2",
+          "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+        ],
+        "source": "OSV",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "AFFECTS",
+      "id": "CVE-2021-44228->pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2",
+      "ok": true,
+      "detail": {
+        "osv_id": "GHSA-jfh8-c2jp-5v3q",
+        "osv_cve_declared": true,
+        "package_names": [
+          "org.ops4j.pax.logging:pax-logging-log4j2",
+          "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2"
+        ],
+        "source": "OSV",
+        "confidence": "official"
+      }
+    },
+    {
+      "kind": "AFFECTS",
+      "id": "CVE-2023-26464->pkg:maven/org.apache.logging.log4j/log4j-core",
+      "ok": true,
+      "detail": {
+        "osv_id": "GHSA-vp98-w2p3-mv35",
+        "osv_cve_declared": true,
+        "package_names": [
+          "org.apache.logging.log4j:log4j-core",
+          "pkg:maven/org.apache.logging.log4j/log4j-core"
+        ],
+        "source": "OSV",
+        "confidence": "official"
+      }
+    }
+  ]
+}

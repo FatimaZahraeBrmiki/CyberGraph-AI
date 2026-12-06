@@ -1,0 +1,513 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Attack_Pattern_Catalog xmlns="http://capec.mitre.org/capec-3">
+  <Attack_Patterns>
+    <Attack_Pattern xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml" ID="1" Name="Accessing Functionality Not Properly Constrained by ACLs" Abstraction="Standard" Status="Draft">
+         <Description>In applications, particularly web applications, access to functionality is mitigated by an authorization framework. This framework maps Access Control Lists (ACLs) to elements of the application's functionality; particularly URL's for web apps. In the case that the administrator failed to specify an ACL for a particular element, an attacker may be able to access it with impunity. An attacker with the ability to access functionality not properly constrained by ACLs can obtain sensitive information and possibly compromise the entire application. Such an attacker can access resources that must be available only to users at a higher privilege level, can access management sections of the application, or can run queries for data that they otherwise not supposed to.</Description>
+         <Likelihood_Of_Attack>High</Likelihood_Of_Attack>
+         <Typical_Severity>High</Typical_Severity>
+         <Related_Attack_Patterns>
+            <Related_Attack_Pattern Nature="ChildOf" CAPEC_ID="122"/>
+            <Related_Attack_Pattern Nature="CanPrecede" CAPEC_ID="17"/>
+         </Related_Attack_Patterns>
+         <Execution_Flow>
+            <Attack_Step>
+               <Step>1</Step>
+               <Phase>Explore</Phase>
+               <Description>[Survey] The attacker surveys the target application, possibly as a valid and authenticated user</Description>
+               <Technique>Spidering web sites for all available links</Technique>
+               <Technique>Brute force guessing of resource names</Technique>
+               <Technique>Brute force guessing of user names / credentials</Technique>
+               <Technique>Brute force guessing of function names / actions</Technique>
+            </Attack_Step>
+            <Attack_Step>
+               <Step>2</Step>
+               <Phase>Explore</Phase>
+               <Description>[Identify Functionality] At each step, the attacker notes the resource or functionality access mechanism invoked upon performing specific actions</Description>
+               <Technique>Use the web inventory of all forms and inputs and apply attack data to those inputs.</Technique>
+               <Technique>Use a packet sniffer to capture and record network traffic</Technique>
+               <Technique>Execute the software in a debugger and record API calls into the operating system or important libraries. This might occur in an environment other than a production environment, in order to find weaknesses that can be exploited in a production environment.</Technique>
+            </Attack_Step>
+            <Attack_Step>
+               <Step>3</Step>
+               <Phase>Experiment</Phase>
+               <Description>[Iterate over access capabilities] Possibly as a valid user, the attacker then tries to access each of the noted access mechanisms directly in order to perform functions not constrained by the ACLs.</Description>
+               <Technique>Fuzzing of API parameters (URL parameters, OS API parameters, protocol parameters)</Technique>
+            </Attack_Step>
+         </Execution_Flow>
+         <Prerequisites>
+            <Prerequisite>The application must be navigable in a manner that associates elements (subsections) of the application with ACLs.</Prerequisite>
+            <Prerequisite>The various resources, or individual URLs, must be somehow discoverable by the attacker</Prerequisite>
+            <Prerequisite>The administrator must have forgotten to associate an ACL or has associated an inappropriately permissive ACL with a particular navigable resource.</Prerequisite>
+         </Prerequisites>
+         <Skills_Required>
+            <Skill Level="Low">In order to discover unrestricted resources, the attacker does not need special tools or skills. They only have to observe the resources or access mechanisms invoked as each action is performed and then try and access those access mechanisms directly.</Skill>
+         </Skills_Required>
+         <Resources_Required>
+            <Resource>None: No specialized resources are required to execute this type of attack.</Resource>
+         </Resources_Required>
+         <Consequences>
+            <Consequence>
+               <Scope>Confidentiality</Scope>
+               <Scope>Access Control</Scope>
+               <Scope>Authorization</Scope>
+               <Impact>Gain Privileges</Impact>
+            </Consequence>
+         </Consequences>
+         <Mitigations>
+            <Mitigation>
+               <xhtml:p>In a J2EE setting, administrators can associate a role that is impossible for the authenticator to grant users, such as "NoAccess", with all Servlets to which access is guarded by a limited number of servlets visible to, and accessible by, the user.</xhtml:p>
+               <xhtml:p>Having done so, any direct access to those protected Servlets will be prohibited by the web container.</xhtml:p>
+               <xhtml:p>In a more general setting, the administrator must mark every resource besides the ones supposed to be exposed to the user as accessible by a role impossible for the user to assume. The default security setting must be to deny access and then grant access only to those resources intended by business logic.</xhtml:p>
+            </Mitigation>
+         </Mitigations>
+         <Example_Instances>
+            <Example>
+               <xhtml:p>Implementing the Model-View-Controller (MVC) within Java EE's Servlet paradigm using a "Single front controller" pattern that demands that brokered HTTP requests be authenticated before hand-offs to other Action Servlets.</xhtml:p>
+               <xhtml:p>If no security-constraint is placed on those Action Servlets, such that positively no one can access them, the front controller can be subverted.</xhtml:p>
+            </Example>
+         </Example_Instances>
+         <Related_Weaknesses>
+            <Related_Weakness CWE_ID="276"/>
+            <Related_Weakness CWE_ID="285"/>
+            <Related_Weakness CWE_ID="434"/>
+            <Related_Weakness CWE_ID="693"/>
+            <Related_Weakness CWE_ID="732"/>
+            <Related_Weakness CWE_ID="1191"/>
+            <Related_Weakness CWE_ID="1193"/>
+            <Related_Weakness CWE_ID="1220"/>
+            <Related_Weakness CWE_ID="1297"/>
+            <Related_Weakness CWE_ID="1311"/>
+            <Related_Weakness CWE_ID="1314"/>
+            <Related_Weakness CWE_ID="1315"/>
+            <Related_Weakness CWE_ID="1318"/>
+            <Related_Weakness CWE_ID="1320"/>
+            <Related_Weakness CWE_ID="1321"/>
+            <Related_Weakness CWE_ID="1327"/>
+         </Related_Weaknesses>
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="ATTACK">
+               <Entry_ID>1574.010</Entry_ID>
+               <Entry_Name>Hijack Execution Flow: ServicesFile Permissions Weakness</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+         <Content_History>
+            <Submission>
+               <Submission_Name>CAPEC Content Team</Submission_Name>
+               <Submission_Organization>The MITRE Corporation</Submission_Organization>
+               <Submission_Date>2014-06-23</Submission_Date>
+            </Submission>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2017-05-01</Modification_Date>
+               <Modification_Comment>Updated Attack_Pattern, References</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2017-08-04</Modification_Date>
+               <Modification_Comment>Updated Attack_Pattern, Description Summary</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2020-07-30</Modification_Date>
+               <Modification_Comment>Updated Related_Weaknesses, Skills_Required, Taxonomy_Mappings</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2020-12-17</Modification_Date>
+               <Modification_Comment>Updated Related_Attack_Patterns, Related_Weaknesses</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2021-06-24</Modification_Date>
+               <Modification_Comment>Updated Related_Weaknesses</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2021-10-21</Modification_Date>
+               <Modification_Comment>Updated Related_Weaknesses</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2022-09-29</Modification_Date>
+               <Modification_Comment>Updated Related_Weaknesses</Modification_Comment>
+            </Modification>
+         </Content_History>
+      </Attack_Pattern>
+    <Attack_Pattern xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml" ID="11" Name="Cause Web Server Misclassification" Abstraction="Detailed" Status="Draft">
+         <Description>An attack of this type exploits a Web server's decision to take action based on filename or file extension. Because different file types are handled by different server processes, misclassification may force the Web server to take unexpected action, or expected actions in an unexpected sequence. This may cause the server to exhaust resources, supply debug or system data to the attacker, or bind an attacker to a remote process.</Description>
+         <Extended_Description>
+            <xhtml:p>This type of vulnerability has been found in many widely used servers including IIS, Lotus Domino, and Orion. The attacker's job in this case is straightforward, standard communication protocols and methods are used and are generally appended with malicious information at the tail end of an otherwise legitimate request. The attack payload varies, but it could be special characters like a period or simply appending a tag that has a special meaning for operations on the server side like .jsp for a java application server. The essence of this attack is that the attacker deceives the server into executing functionality based on the name of the request, i.e. login.jsp, not the contents.</xhtml:p>
+         </Extended_Description>
+         <Likelihood_Of_Attack>Medium</Likelihood_Of_Attack>
+         <Typical_Severity>High</Typical_Severity>
+         <Related_Attack_Patterns>
+            <Related_Attack_Pattern Nature="ChildOf" CAPEC_ID="635"/>
+         </Related_Attack_Patterns>
+         <Execution_Flow>
+            <Attack_Step>
+               <Step>1</Step>
+               <Phase>Explore</Phase>
+               <Description>[Footprint file input vectors] Manually or using an automated tool, an attacker searches for all input locations where a user has control over the filenames or MIME types of files submitted to the web server.</Description>
+               <Technique>Attacker manually crawls application to identify file inputs</Technique>
+               <Technique>Attacker uses an automated tool to crawl application identify file inputs</Technique>
+               <Technique>Attacker manually assesses strength of access control protecting native application files from user control</Technique>
+               <Technique>Attacker explores potential for submitting files directly to the web server via independently constructed HTTP Requests</Technique>
+            </Attack_Step>
+            <Attack_Step>
+               <Step>2</Step>
+               <Phase>Experiment</Phase>
+               <Description>[File misclassification shotgunning] An attacker makes changes to file extensions and MIME types typically processed by web servers and looks for abnormal behavior.</Description>
+               <Technique>Attacker submits files with switched extensions (e.g. .php on a .jsp file) to web server.</Technique>
+               <Technique>Attacker adds extra characters (e.g. adding an extra . after the file extension) to filenames of files submitted to web server.</Technique>
+            </Attack_Step>
+            <Attack_Step>
+               <Step>3</Step>
+               <Phase>Experiment</Phase>
+               <Description>[File misclassification sniping] Understanding how certain file types are processed by web servers, an attacker crafts varying file payloads and modifies their file extension or MIME type to be that of the targeted type to see if the web server is vulnerable to misclassification of that type.</Description>
+               <Technique>Craft a malicious file payload, modify file extension to the targeted file type and submit it to the web server.</Technique>
+               <Technique>Craft a malicious file payload, modify its associated MIME type to the targeted file type and submit it to the web server.</Technique>
+            </Attack_Step>
+            <Attack_Step>
+               <Step>4</Step>
+               <Phase>Exploit</Phase>
+               <Description>[Disclose information] The attacker, by manipulating a file extension or MIME type is able to make the web server return raw information (not executed).</Description>
+               <Technique>Manipulate the file names that are explicitly sent to the server.</Technique>
+               <Technique>Manipulate the MIME sent in order to confuse the web server.</Technique>
+            </Attack_Step>
+         </Execution_Flow>
+         <Prerequisites>
+            <Prerequisite>Web server software must rely on file name or file extension for processing.</Prerequisite>
+            <Prerequisite>The attacker must be able to make HTTP requests to the web server.</Prerequisite>
+         </Prerequisites>
+         <Skills_Required>
+            <Skill Level="Low">To modify file name or file extension</Skill>
+            <Skill Level="Medium">To use misclassification to force the Web server to disclose configuration information, source, or binary data</Skill>
+         </Skills_Required>
+         <Resources_Required>
+            <Resource>None: No specialized resources are required to execute this type of attack.</Resource>
+         </Resources_Required>
+         <Consequences>
+            <Consequence>
+               <Scope>Confidentiality</Scope>
+               <Impact>Read Data</Impact>
+            </Consequence>
+            <Consequence>
+               <Scope>Confidentiality</Scope>
+               <Scope>Access Control</Scope>
+               <Scope>Authorization</Scope>
+               <Impact>Gain Privileges</Impact>
+            </Consequence>
+         </Consequences>
+         <Mitigations>
+            <Mitigation>Implementation: Server routines should be determined by content not determined by filename or file extension.</Mitigation>
+         </Mitigations>
+         <Example_Instances>
+            <Example>
+               <xhtml:p>J2EE application servers are supposed to execute Java Server Pages (JSP). There have been disclosure issues relating to Orion Application Server, where an attacker that appends either a period (.) or space characters to the end of a legitimate Http request, then the server displays the full source code in the attackers' web browser.</xhtml:p>
+               <xhtml:div style="margin-left:1em;" class="attack">http://victim.site/login.jsp.</xhtml:div>
+               <xhtml:p>Since remote data and directory access may be accessed directly from the JSP, this is a potentially very serious issue.</xhtml:p>
+               <xhtml:p>[REF-6]</xhtml:p>
+            </Example>
+         </Example_Instances>
+         <Related_Weaknesses>
+            <Related_Weakness CWE_ID="430"/>
+         </Related_Weaknesses>
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="ATTACK">
+               <Entry_ID>1036.006</Entry_ID>
+               <Entry_Name>Masquerading: Space after Filename</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+         <References>
+            <Reference External_Reference_ID="REF-1"/>
+            <Reference External_Reference_ID="REF-6"/>
+         </References>
+         <Content_History>
+            <Submission>
+               <Submission_Name>CAPEC Content Team</Submission_Name>
+               <Submission_Organization>The MITRE Corporation</Submission_Organization>
+               <Submission_Date>2014-06-23</Submission_Date>
+            </Submission>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2017-01-09</Modification_Date>
+               <Modification_Comment>Updated Related_Attack_Patterns</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2017-08-04</Modification_Date>
+               <Modification_Comment>Updated Attack_Prerequisites, Resources_Required</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2018-07-31</Modification_Date>
+               <Modification_Comment>Updated Related_Attack_Patterns, Related_Weaknesses</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2019-04-04</Modification_Date>
+               <Modification_Comment>Updated Related_Weaknesses</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2020-07-30</Modification_Date>
+               <Modification_Comment>Updated Example_Instances</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2022-02-22</Modification_Date>
+               <Modification_Comment>Updated Description, Extended_Description</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2022-09-29</Modification_Date>
+               <Modification_Comment>Updated Example_Instances, Taxonomy_Mappings</Modification_Comment>
+            </Modification>
+         </Content_History>
+      </Attack_Pattern>
+    <Attack_Pattern xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml" ID="112" Name="Brute Force" Abstraction="Meta" Status="Draft">
+         <Description>In this attack, some asset (information, functionality, identity, etc.) is protected by a finite secret value. The attacker attempts to gain access to this asset by using trial-and-error to exhaustively explore all the possible secret values in the hope of finding the secret (or a value that is functionally equivalent) that will unlock the asset.</Description>
+         <Extended_Description>
+            <xhtml:p>Examples of secrets can include, but are not limited to, passwords, encryption keys, database lookup keys, and initial values to one-way functions. The key factor in this attack is the attackers' ability to explore the possible secret space rapidly. This, in turn, is a function of the size of the secret space and the computational power the attacker is able to bring to bear on the problem. If the attacker has modest resources and the secret space is large, the challenge facing the attacker is intractable. Assuming a finite secret space, a brute force attack will eventually succeed. The defender must rely on making sure that the time and resources necessary to do so will exceed the value of the information.</xhtml:p>
+         </Extended_Description>
+         <Typical_Severity>High</Typical_Severity>
+         <Execution_Flow>
+            <Attack_Step>
+               <Step>1</Step>
+               <Phase>Explore</Phase>
+               <Description>[Determine secret testing procedure] Determine how a potential guess of the secret may be tested. This may be accomplished by comparing some manipulation of the secret to a known value, use of the secret to manipulate some known set of data and determining if the result displays specific characteristics (for example, turning cryptotext into plaintext), or by submitting the secret to some external authority and having the external authority respond as to whether the value was the correct secret. Ideally, the attacker will want to determine the correctness of their guess independently since involvement of an external authority is usually slower and can provide an indication to the defender that a brute-force attack is being attempted.</Description>
+               <Technique>Determine if there is a way to parallelize the attack. Most brute force attacks can take advantage of parallel techniques by dividing the search space among available resources, thus dividing the average time to success by the number of resources available. If there is a single choke point, such as a need to check answers with an external authority, the attackers' position is significantly degraded.</Technique>
+            </Attack_Step>
+            <Attack_Step>
+               <Step>2</Step>
+               <Phase>Explore</Phase>
+               <Description>[Reduce search space] Find ways to reduce the secret space. The smaller the attacker can make the space they need to search for the secret value, the greater their chances for success. There are a great many ways in which the search space may be reduced.</Description>
+               <Technique>If possible, determine how the secret was selected. If the secret was determined algorithmically (such as by a random number generator) the algorithm may have patterns or dependencies that reduce the size of the secret space. If the secret was created by a human, behavioral factors may, if not completely reduce the space, make some types of secrets more likely than others. (For example, humans may use the same secrets in multiple places or use secrets that look or sound familiar for ease of recall.)</Technique>
+               <Technique>If the secret was chosen algorithmically, cryptanalysis can be applied to the algorithm to discover patterns in this algorithm. (This is true even if the secret is not used in cryptography.) Periodicity, the need for seed values, or weaknesses in the generator all can result in a significantly smaller secret space.</Technique>
+               <Technique>If the secret was chosen by a person, social engineering and simple espionage can indicate patterns in their secret selection. If old secrets can be learned (and a target may feel they have little need to protect a secret that has been replaced) hints as to their selection preferences can be gleaned. These can include character substitutions a target employs, patterns in sources (dates, famous phrases, music lyrics, family members, etc.). Once these patterns have been determined, the initial efforts of a brute-force attack can focus on these areas.</Technique>
+               <Technique>Some algorithmic techniques for secret selection may leave indicators that can be tested for relatively easily and which could then be used to eliminate large areas of the search space for consideration. For example, it may be possible to determine that a secret does or does not start with a given character after a relatively small number of tests. Alternatively, it might be possible to discover the length of the secret relatively easily. These discoveries would significantly reduce the search space, thus increasing speed with which the attacker discovers the secret.</Technique>
+            </Attack_Step>
+            <Attack_Step>
+               <Step>3</Step>
+               <Phase>Explore</Phase>
+               <Description>[Expand victory conditions] It is sometimes possible to expand victory conditions. For example, the attacker might not need to know the exact secret but simply needs a value that produces the same result using a one-way function. While doing this does not reduce the size of the search space, the presence of multiple victory conditions does reduce the likely amount of time that the attacker will need to explore the space before finding a workable value.</Description>
+            </Attack_Step>
+            <Attack_Step>
+               <Step>4</Step>
+               <Phase>Exploit</Phase>
+               <Description>[Gather information so attack can be performed independently.] If possible, gather the necessary information so a successful search can be determined without consultation of an external authority. This can be accomplished by capturing cryptotext (if the goal is decoding the text) or the encrypted password dictionary (if the goal is learning passwords).</Description>
+            </Attack_Step>
+         </Execution_Flow>
+         <Prerequisites>
+            <Prerequisite>The attacker must be able to determine when they have successfully guessed the secret. As such, one-time pads are immune to this type of attack since there is no way to determine when a guess is correct.</Prerequisite>
+         </Prerequisites>
+         <Skills_Required>
+            <Skill Level="Low">The attack simply requires basic scripting ability to automate the exploration of the search space. More sophisticated attackers may be able to use more advanced methods to reduce the search space and increase the speed with which the secret is located.</Skill>
+         </Skills_Required>
+         <Resources_Required>
+            <Resource>None: No specialized resources are required to execute this type of attack. Ultimately, the speed with which an attacker discovers a secret is directly proportional to the computational resources the attacker has at their disposal. This attack method is resource expensive: having large amounts of computational power do not guarantee timely success, but having only minimal resources makes the problem intractable against all but the weakest secret selection procedures.</Resource>
+         </Resources_Required>
+         <Indicators>
+            <Indicator>Repeated submissions of incorrect secret values may indicate a brute force attack. For example, repeated bad passwords when accessing user accounts or repeated queries to databases using non-existent keys.</Indicator>
+            <Indicator>Attempts to download files protected by secrets (usually using encryption) may be a precursor to an offline attack to break the file's encryption and read its contents. This is especially significant if the file itself contains other secret values, such as password files.</Indicator>
+            <Indicator>If the attacker is able to perform the checking offline then there will likely be no indication that an attack is ongoing.</Indicator>
+         </Indicators>
+         <Consequences>
+            <Consequence>
+               <Scope>Confidentiality</Scope>
+               <Impact>Read Data</Impact>
+            </Consequence>
+            <Consequence>
+               <Scope>Confidentiality</Scope>
+               <Scope>Access Control</Scope>
+               <Scope>Authorization</Scope>
+               <Impact>Gain Privileges</Impact>
+            </Consequence>
+         </Consequences>
+         <Mitigations>
+            <Mitigation>Select a provably large secret space for selection of the secret. Provably large means that the procedure by which the secret is selected does not have artifacts that significantly reduce the size of the total secret space.</Mitigation>
+            <Mitigation>Use a secret space that is well known and with no known patterns that may reduce functional size.</Mitigation>
+            <Mitigation>Do not provide the means for an attacker to determine success independently. This forces the attacker to check their guesses against an external authority, which can slow the attack and warn the defender. This mitigation may not be possible if testing material must appear externally, such as with a transmitted cryptotext.</Mitigation>
+         </Mitigations>
+         <Related_Weaknesses>
+            <Related_Weakness CWE_ID="330"/>
+            <Related_Weakness CWE_ID="326"/>
+            <Related_Weakness CWE_ID="521"/>
+         </Related_Weaknesses>
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="ATTACK">
+               <Entry_ID>1110</Entry_ID>
+               <Entry_Name>Brute Force</Entry_Name>
+            </Taxonomy_Mapping>
+            <Taxonomy_Mapping Taxonomy_Name="WASC">
+               <Entry_ID>11</Entry_ID>
+               <Entry_Name>Brute Force</Entry_Name>
+            </Taxonomy_Mapping>
+            <Taxonomy_Mapping Taxonomy_Name="OWASP Attacks">
+               <Entry_Name>Brute force attack</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+         <Content_History>
+            <Submission>
+               <Submission_Name>CAPEC Content Team</Submission_Name>
+               <Submission_Organization>The MITRE Corporation</Submission_Organization>
+               <Submission_Date>2014-06-23</Submission_Date>
+            </Submission>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2017-08-04</Modification_Date>
+               <Modification_Comment>Updated Related_Attack_Patterns, Resources_Required</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2020-12-17</Modification_Date>
+               <Modification_Comment>Updated Description, Mitigations, Taxonomy_Mappings</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2022-02-22</Modification_Date>
+               <Modification_Comment>Updated Description, Extended_Description</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2022-09-29</Modification_Date>
+               <Modification_Comment>Updated Taxonomy_Mappings</Modification_Comment>
+            </Modification>
+         </Content_History>
+      </Attack_Pattern>
+    <Attack_Pattern xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml" ID="114" Name="Authentication Abuse" Abstraction="Meta" Status="Draft">
+         <Description>An attacker obtains unauthorized access to an application, service or device either through knowledge of the inherent weaknesses of an authentication mechanism, or by exploiting a flaw in the authentication scheme's implementation. In such an attack an authentication mechanism is functioning but a carefully controlled sequence of events causes the mechanism to grant access to the attacker.</Description>
+         <Extended_Description>
+            <xhtml:p>This attack may exploit assumptions made by the target's authentication procedures, such as assumptions regarding trust relationships or assumptions regarding the generation of secret values. This attack differs from Authentication Bypass attacks in that Authentication Abuse allows the attacker to be certified as a valid user through illegitimate means, while Authentication Bypass allows the user to access protected material without ever being certified as an authenticated user. This attack does not rely on prior sessions established by successfully authenticating users, as relied upon for the "Exploitation of Session Variables, Resource IDs and other Trusted Credentials" attack patterns.</xhtml:p>
+         </Extended_Description>
+         <Typical_Severity>Medium</Typical_Severity>
+         <Prerequisites>
+            <Prerequisite>An authentication mechanism or subsystem implementing some form of authentication such as passwords, digest authentication, security certificates, etc. which is flawed in some way.</Prerequisite>
+         </Prerequisites>
+         <Resources_Required>
+            <Resource>A client application, command-line access to a binary, or scripting language capable of interacting with the authentication mechanism.</Resource>
+         </Resources_Required>
+         <Related_Weaknesses>
+            <Related_Weakness CWE_ID="287"/>
+            <Related_Weakness CWE_ID="1244"/>
+         </Related_Weaknesses>
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="ATTACK">
+               <Entry_ID>1548</Entry_ID>
+               <Entry_Name>Abuse Elevation Control Mechanism</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+         <Content_History>
+            <Submission>
+               <Submission_Name>CAPEC Content Team</Submission_Name>
+               <Submission_Organization>The MITRE Corporation</Submission_Organization>
+               <Submission_Date>2014-06-23</Submission_Date>
+            </Submission>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2015-11-09</Modification_Date>
+               <Modification_Comment>Updated Related_Attack_Patterns</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2020-07-30</Modification_Date>
+               <Modification_Comment>Updated Related_Weaknesses</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2021-06-24</Modification_Date>
+               <Modification_Comment>Updated Taxonomy_Mappings</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2022-02-22</Modification_Date>
+               <Modification_Comment>Updated Description, Extended_Description</Modification_Comment>
+            </Modification>
+         </Content_History>
+      </Attack_Pattern>
+    <Attack_Pattern xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml" ID="115" Name="Authentication Bypass" Abstraction="Meta" Status="Draft">
+         <Description>An attacker gains access to application, service, or device with the privileges of an authorized or privileged user by evading or circumventing an authentication mechanism. The attacker is therefore able to access protected data without authentication ever having taken place.</Description>
+         <Extended_Description>
+            <xhtml:p>This refers to an attacker gaining access equivalent to an authenticated user without ever going through an authentication procedure. This is usually the result of the attacker using an unexpected access procedure that does not go through the proper checkpoints where authentication should occur. For example, a web site might assume that all users will click through a given link in order to get to secure material and simply authenticate everyone that clicks the link. However, an attacker might be able to reach secured web content by explicitly entering the path to the content rather than clicking through the authentication link, thereby avoiding the check entirely. This attack pattern differs from other authentication attacks in that attacks of this pattern avoid authentication entirely, rather than faking authentication by exploiting flaws or by stealing credentials from legitimate users.</xhtml:p>
+         </Extended_Description>
+         <Typical_Severity>Medium</Typical_Severity>
+         <Prerequisites>
+            <Prerequisite>An authentication mechanism or subsystem implementing some form of authentication such as passwords, digest authentication, security certificates, etc.</Prerequisite>
+         </Prerequisites>
+         <Resources_Required>
+            <Resource>A client application, such as a web browser, or a scripting language capable of interacting with the target.</Resource>
+         </Resources_Required>
+         <Related_Weaknesses>
+            <Related_Weakness CWE_ID="287"/>
+         </Related_Weaknesses>
+         <Taxonomy_Mappings>
+            <Taxonomy_Mapping Taxonomy_Name="ATTACK">
+               <Entry_ID>1548</Entry_ID>
+               <Entry_Name>Abuse Elevation Control Mechanism</Entry_Name>
+            </Taxonomy_Mapping>
+         </Taxonomy_Mappings>
+         <References>
+            <Reference External_Reference_ID="REF-598" Section="Testing for Bypassing Authentication Schema"/>
+         </References>
+         <Content_History>
+            <Submission>
+               <Submission_Name>CAPEC Content Team</Submission_Name>
+               <Submission_Organization>The MITRE Corporation</Submission_Organization>
+               <Submission_Date>2014-06-23</Submission_Date>
+            </Submission>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2015-11-09</Modification_Date>
+               <Modification_Comment>Updated Related_Attack_Patterns</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2017-08-04</Modification_Date>
+               <Modification_Comment>Updated Related_Weaknesses</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2020-12-17</Modification_Date>
+               <Modification_Comment>Updated References</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2021-06-24</Modification_Date>
+               <Modification_Comment>Updated Taxonomy_Mappings</Modification_Comment>
+            </Modification>
+            <Modification>
+               <Modification_Name>CAPEC Content Team</Modification_Name>
+               <Modification_Organization>The MITRE Corporation</Modification_Organization>
+               <Modification_Date>2022-02-22</Modification_Date>
+               <Modification_Comment>Updated Description, Extended_Description</Modification_Comment>
+            </Modification>
+         </Content_History>
+      </Attack_Pattern>
+  </Attack_Patterns>
+</Attack_Pattern_Catalog>

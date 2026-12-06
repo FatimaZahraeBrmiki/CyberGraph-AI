@@ -1,0 +1,307 @@
+{
+  "generated_at": "2026-12-06T10:38:20.600277+00:00",
+  "passed": true,
+  "failed_checks": 0,
+  "checks": [
+    {
+      "name": "node type CVE present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "label": "CVE",
+        "count": 1842
+      }
+    },
+    {
+      "name": "node type CWE present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "label": "CWE",
+        "count": 984
+      }
+    },
+    {
+      "name": "node type CAPEC present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "label": "CAPEC",
+        "count": 615
+      }
+    },
+    {
+      "name": "node type Technique present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "label": "Technique",
+        "count": 706
+      }
+    },
+    {
+      "name": "node type Mitigation present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "label": "Mitigation",
+        "count": 44
+      }
+    },
+    {
+      "name": "node type Group present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "label": "Group",
+        "count": 178
+      }
+    },
+    {
+      "name": "node type Package present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "label": "Package",
+        "count": 13
+      }
+    },
+    {
+      "name": "relationship type AFFECTS present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "type": "AFFECTS",
+        "count": 37
+      }
+    },
+    {
+      "name": "relationship type EXPLOITED_BY present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "type": "EXPLOITED_BY",
+        "count": 1212
+      }
+    },
+    {
+      "name": "relationship type HAS_WEAKNESS present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "type": "HAS_WEAKNESS",
+        "count": 43
+      }
+    },
+    {
+      "name": "relationship type MAPS_TO present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "type": "MAPS_TO",
+        "count": 256
+      }
+    },
+    {
+      "name": "relationship type MITIGATED_BY present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "type": "MITIGATED_BY",
+        "count": 1477
+      }
+    },
+    {
+      "name": "relationship type USED_BY present",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "type": "USED_BY",
+        "count": 4815
+      }
+    },
+    {
+      "name": "all relationships carry source + confidence",
+      "ok": true,
+      "severity": "error",
+      "detail": []
+    },
+    {
+      "name": "relationship sources are non-empty",
+      "ok": true,
+      "severity": "error",
+      "detail": []
+    },
+    {
+      "name": "no duplicate node IDs",
+      "ok": true,
+      "severity": "error",
+      "detail": []
+    },
+    {
+      "name": "identifiers follow official formats",
+      "ok": true,
+      "severity": "error",
+      "detail": []
+    },
+    {
+      "name": "every graph entity has an id",
+      "ok": true,
+      "severity": "error",
+      "detail": []
+    },
+    {
+      "name": "unique constraints exist for every required label",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "constraints": 8,
+        "missing_labels": []
+      }
+    },
+    {
+      "name": "fulltext entity_text index ONLINE",
+      "ok": true,
+      "severity": "error",
+      "detail": [
+        {
+          "name": "entity_text",
+          "state": "ONLINE"
+        }
+      ]
+    },
+    {
+      "name": "all six 384-dimensional vector indexes ONLINE",
+      "ok": true,
+      "severity": "error",
+      "detail": [
+        {
+          "name": "cve_embedding",
+          "label": "CVE",
+          "state": "ONLINE",
+          "dimensions": 384,
+          "online": true,
+          "dimensions_ok": true
+        },
+        {
+          "name": "cwe_embedding",
+          "label": "CWE",
+          "state": "ONLINE",
+          "dimensions": 384,
+          "online": true,
+          "dimensions_ok": true
+        },
+        {
+          "name": "capec_embedding",
+          "label": "CAPEC",
+          "state": "ONLINE",
+          "dimensions": 384,
+          "online": true,
+          "dimensions_ok": true
+        },
+        {
+          "name": "technique_embedding",
+          "label": "Technique",
+          "state": "ONLINE",
+          "dimensions": 384,
+          "online": true,
+          "dimensions_ok": true
+        },
+        {
+          "name": "mitigation_embedding",
+          "label": "Mitigation",
+          "state": "ONLINE",
+          "dimensions": 384,
+          "online": true,
+          "dimensions_ok": true
+        },
+        {
+          "name": "group_embedding",
+          "label": "Group",
+          "state": "ONLINE",
+          "dimensions": 384,
+          "online": true,
+          "dimensions_ok": true
+        }
+      ]
+    },
+    {
+      "name": "every vector-indexed node has an embedding",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "CVE": {
+          "embedded": 1842,
+          "nodes": 1842
+        },
+        "CWE": {
+          "embedded": 984,
+          "nodes": 984
+        },
+        "CAPEC": {
+          "embedded": 615,
+          "nodes": 615
+        },
+        "Technique": {
+          "embedded": 706,
+          "nodes": 706
+        },
+        "Mitigation": {
+          "embedded": 44,
+          "nodes": 44
+        },
+        "Group": {
+          "embedded": 178,
+          "nodes": 178
+        }
+      }
+    },
+    {
+      "name": "orphan nodes (informational)",
+      "ok": true,
+      "severity": "info",
+      "detail": [
+        {
+          "label": "CVE",
+          "count": 1810
+        },
+        {
+          "label": "CWE",
+          "count": 645
+        },
+        {
+          "label": "CAPEC",
+          "count": 132
+        },
+        {
+          "label": "Technique",
+          "count": 26
+        },
+        {
+          "label": "Group",
+          "count": 4
+        },
+        {
+          "label": "IngestionRun",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "stub CVEs (KEV entries without NVD data, informational)",
+      "ok": true,
+      "severity": "info",
+      "detail": {
+        "count": 1808
+      }
+    },
+    {
+      "name": "confidence vocabulary",
+      "ok": true,
+      "severity": "info",
+      "detail": [
+        "official"
+      ]
+    }
+  ]
+}
