@@ -1,0 +1,87 @@
+INFO:     127.0.0.1:58280 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58278 - "GET /api/statistics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58278 - "OPTIONS /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58278 - "OPTIONS /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58286 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58286 - "GET /api/statistics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58295 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58303 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58309 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58317 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58329 - "OPTIONS /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58329 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58329 - "OPTIONS /api/statistics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58329 - "GET /api/statistics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58333 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58333 - "GET /api/statistics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58347 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58348 - "OPTIONS /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58368 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58438 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58507 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58563 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58580 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58592 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58595 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58606 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58348 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58618 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58629 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58632 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58639 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58644 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58657 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58668 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58740 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58742 - "OPTIONS /api/graph/entity/CVE-2021-44228 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58742 - "GET /api/graph/entity/CVE-2021-44228 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58745 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58748 - "GET /api/graph/entity/CVE-2021-44228 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58753 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58754 - "OPTIONS /api/statistics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58754 - "GET /api/statistics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58758 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58761 - "GET /api/statistics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58782 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58789 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58794 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58797 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58801 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58804 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58811 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58817 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58820 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58824 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58827 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58830 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58834 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58838 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58842 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58845 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58853 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58858 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58861 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58867 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58873 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58901 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58976 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58984 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58996 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59152 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59194 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59247 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59323 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59540 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59569 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59628 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59719 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59836 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59845 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59855 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59858 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59882 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59886 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59896 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59905 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59926 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60004 - "GET /health HTTP/1.1" 404 Not Found

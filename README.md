@@ -341,7 +341,7 @@ python backend/tests/eval/run_benchmark.py --chat-ids q21 q22 q23 q24
 
 ### Test status
 
-- Backend: `36 passed` (fake Neo4j/Ollama, deterministic).
+- Backend: `37 passed` (fake Neo4j/Ollama, deterministic).
 - Flutter: `21 passed` unit/widget tests; `flutter analyze` clean.
 - Live FastAPI contract: 6/6 tests passed against the running backend.
 - Flutter release web build: successful.

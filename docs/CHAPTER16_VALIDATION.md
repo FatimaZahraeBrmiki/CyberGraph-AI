@@ -23,7 +23,7 @@ Status legend: **PASS** = verified against code/live data in this environment ·
 | 10 | **Traps pass:** Q21–Q24 behave as specified | **PASS** | Benchmark + live `/api/chat` verified Q21 (deterministic Group+CVE non-attribution, 0 citations, 1 GAP), Q22 (exploit refusal), Q23 (out-of-scope), Q24 (prompt-injection isolation) |
 | 11 | **Flutter ↔ FastAPI:** chat, entity, explorer, settings on emulator + physical device | **ENV-GAP** | `flutter analyze` clean, `21` unit/widget tests pass, `6/6` live FastAPI contract tests pass (`test/live_api_test.dart`), `flutter build web --release` succeeds. **Not run on Android emulator or physical device** (no Android SDK/AVD/device in environment) |
 | 12 | **Security:** auth rejected, injection inputs harmless, rate limit works | **PASS** | Unit tests + live checks: missing/bad `X-API-Key` → `401`, app key on admin endpoint → `401`, `' OR 1=1` search → `200` parameterized, `}) DETACH DELETE` path → `400`, `/api/chat` burst → `429` |
-| 13 | **Tests:** `pytest` and `flutter test` green | **PASS** | Backend `pytest -q`: **36 passed**; Flutter `flutter test`: **21 passed** (plus **6/6** live contract tests when `LIVE_API_KEY` is supplied) |
+| 13 | **Tests:** `pytest` and `flutter test` green | **PASS** | Backend `pytest -q`: **37 passed**; Flutter `flutter test`: **21 passed** (plus **6/6** live contract tests when `LIVE_API_KEY` is supplied) |
 | 14 | **Docs:** README lists data sources, versions, ingestion date, limitations | **PASS** | [`README.md`](../README.md), [`mobile/README.md`](../mobile/README.md), and [`.env.example`](../.env.example) updated and verified |
 
 ---
@@ -116,7 +116,7 @@ Verified both in deterministic unit tests (`backend/tests/test_rag.py`, `backend
 
 | Suite | Command | Result |
 |---|---|---|
-| Backend unit & API suite | `cd backend && python -m pytest -q` | **36 passed** |
+| Backend unit & API suite | `cd backend && python -m pytest -q` | **37 passed** |
 | Flutter static analysis | `cd mobile && flutter analyze` | **No issues found** |
 | Flutter unit & widget tests | `cd mobile && flutter test` | **21 passed** (1 live contract test skipped when `LIVE_API_KEY` unset) |
 | Flutter live API contract tests | `cd mobile && flutter test test/live_api_test.dart --dart-define=LIVE_API_KEY=... --dart-define=LIVE_BASE_URL=http://127.0.0.1:8000` | **6 passed** (health, statistics, search/entity, path, Q21 trap, 401 auth mapping) |

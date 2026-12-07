@@ -1,8 +1,102 @@
-INFO:     Started server process [20636]
+INFO:     Started server process [15116]
 INFO:     Waiting for application startup.
-2026-12-06 13:03:21,736 INFO app.db.neo4j_client Neo4j driver created for bolt://localhost:7687
-2026-12-06 13:03:21,740 INFO app CyberGraph AI 1.0.0 started (Neo4j bolt://localhost:7687, Ollama http://localhost:11434)
+2026-12-06 13:19:57,172 INFO app.db.neo4j_client Neo4j driver created for bolt://localhost:7687
+2026-12-06 13:19:57,172 INFO app CyberGraph AI 1.0.0 started (Neo4j bolt://localhost:7687, Ollama http://localhost:11434)
 INFO:     Application startup complete.
-ERROR:    [Errno 13] error while attempting to bind on address ('127.0.0.1', 8000): [winerror 10013] an attempt was made to access a socket in a way forbidden by its access permissions
-INFO:     Waiting for application shutdown.
-INFO:     Application shutdown complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-06 13:20:00,356 INFO api GET /health -> 404 1ms id=2bff066298a3413d9563e083ceae7cb5
+2026-12-06 13:20:02,237 INFO api GET /api/statistics -> 200 2128ms id=dee88c85d943421cb67fc8a4717aa651
+2026-12-06 13:20:02,285 INFO api OPTIONS /api/health -> 200 0ms id=850692d7f16e48d4971a468381996407
+2026-12-06 13:20:02,328 INFO api OPTIONS /api/health -> 200 0ms id=d0573f8e190c4d6383ee347f34b4acc2
+2026-12-06 13:20:14,459 INFO api GET /api/health -> 200 873ms id=4a9073d1ea4c40e5b2b5dc27dd7fe27f
+2026-12-06 13:20:14,534 INFO api GET /api/statistics -> 200 1ms id=02b6bb4b17374a4e8914db27155a7013
+2026-12-06 13:20:30,369 INFO api GET /health -> 404 0ms id=25407e26acd64419b9f6610d6ac615b4
+2026-12-06 13:21:00,384 INFO api GET /health -> 404 2ms id=b8d8781f145d4f30a23d3dd7fdbbe1fb
+2026-12-06 13:21:30,402 INFO api GET /health -> 404 2ms id=ab60e4e12dc54fc8b8e3bd10f679b20f
+2026-12-06 13:22:00,415 INFO api GET /health -> 404 0ms id=a5dce44abe5d44c4b732a5e9ebf8ec77
+2026-12-06 13:22:13,571 INFO api OPTIONS /api/health -> 200 0ms id=1449266fa7d24918a54620023ccea644
+2026-12-06 13:22:14,479 INFO api GET /api/health -> 200 903ms id=d62b34938579407382d515d4f983ae48
+2026-12-06 13:22:14,635 INFO api OPTIONS /api/statistics -> 200 0ms id=531277b741a0440a9e130866d5646943
+2026-12-06 13:22:14,667 INFO api GET /api/statistics -> 200 29ms id=f970cf9492474a7896f651b0bf58d6bc
+2026-12-06 13:22:20,810 INFO api GET /api/health -> 200 969ms id=842bd50a0462463198f0ba2a84d5e5d0
+2026-12-06 13:22:21,266 INFO api GET /api/statistics -> 200 1ms id=23d36553c54c4e9aa0d97884489d862c
+2026-12-06 13:22:30,424 INFO api GET /health -> 404 1ms id=482119d4d7ce422a9cf8c1ff92a98d9a
+2026-12-06 13:22:30,608 INFO api OPTIONS /api/chat -> 200 0ms id=87afb3b1e22d482eb3a363fab49979af
+2026-12-06 13:22:51,814 INFO app.services.embedding Loading embedding model BAAI/bge-small-en-v1.5 on cpu
+2026-12-06 13:22:52,120 INFO httpx2 HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5 "HTTP/1.1 200 OK"
+2026-12-06 13:22:52,155 INFO sentence_transformers.base.model Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  10%|9         | 19/199 [00:00<00:00, 187.86it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 999.30it/s]
+2026-12-06 13:22:53,446 INFO httpx2 HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-06 13:22:53,599 INFO httpx2 HTTP Request: GET https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-06 13:22:53,858 INFO httpx2 HTTP Request: HEAD https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-06 13:22:53,859 WARNING huggingface_hub.utils._http Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-06 13:23:00,430 INFO api GET /health -> 404 1ms id=d2286bb664a84c139460d6c2b95e5693
+2026-12-06 13:23:38,573 INFO api GET /health -> 404 1ms id=d50ba14eda48407ea9767eee3b9bbb76
+2026-12-06 13:27:10,329 INFO api GET /health -> 404 1ms id=f9ff1dffb0784ef39bf674abbafe039a
+2026-12-06 13:27:47,746 INFO api GET /health -> 404 3ms id=15ac4c4ba32f498b90bb668e027f87d5
+2026-12-06 13:28:30,108 INFO api GET /health -> 404 1ms id=64f2012c3bd4439ca21474b249fcf974
+2026-12-06 13:29:03,049 INFO api GET /health -> 404 1ms id=69233bc4fde64b49be6cc1a4146f8a33
+2026-12-06 13:29:34,036 INFO api GET /health -> 404 1ms id=22cb31265ec04e058875de8aa8828364
+2026-12-06 13:30:04,411 INFO api GET /health -> 404 6ms id=afa371966d504a6fbb96c319151c55b2
+2026-12-06 13:30:31,051 INFO api POST /api/chat -> 200 480439ms id=e1d67263098848019ab7a9da4d459ce8
+2026-12-06 13:30:35,060 INFO api GET /health -> 404 0ms id=67ac243f224c4cacad50bd58de5819d8
+2026-12-06 13:31:05,066 INFO api GET /health -> 404 1ms id=55fe73b5acbc4267ba879527ead6f24a
+2026-12-06 13:31:35,084 INFO api GET /health -> 404 0ms id=d21c359541a140b290a28b5823f3cb4d
+2026-12-06 13:32:05,092 INFO api GET /health -> 404 1ms id=22c5bef2ae8e4f539c28d5a6d2608386
+2026-12-06 13:32:35,109 INFO api GET /health -> 404 3ms id=7817361b239f4b43ac8f3993c6994a01
+2026-12-06 13:33:05,124 INFO api GET /health -> 404 2ms id=a4fc71e34c584e56ad50329549afa40b
+2026-12-06 13:46:19,332 INFO api GET /health -> 404 0ms id=64d938f80a55455295fedd1f60e3f2dc
+2026-12-06 13:46:49,734 INFO api GET /health -> 404 0ms id=7c6bc8e54aea462bb8a25a3fbd3797bc
+2026-12-06 13:47:00,159 INFO api OPTIONS /api/graph/entity/CVE-2021-44228 -> 200 0ms id=5eb58c08803a4ea889a2e4038cf243cc
+2026-12-06 13:47:00,911 INFO api GET /api/graph/entity/CVE-2021-44228 -> 200 712ms id=c6f839b54ebd4b7db731a38e9b0332a0
+2026-12-06 13:47:19,740 INFO api GET /health -> 404 2ms id=bbd973c851e343df8047633f9c3c51b2
+2026-12-06 13:47:26,200 INFO api GET /api/graph/entity/CVE-2021-44228 -> 200 37ms id=539aa8a6014c4e50a41e91aa03d9f5fd
+2026-12-06 13:47:49,748 INFO api GET /health -> 404 0ms id=4442402f50d3413485db4623ef5fdb2b
+2026-12-06 13:47:50,107 INFO api OPTIONS /api/statistics -> 200 0ms id=5b8a54b08148478e99256933d1b5cdc6
+2026-12-06 13:47:50,158 INFO api GET /api/statistics -> 200 48ms id=7d0caffbbbc24b92972381e43f4adc3c
+2026-12-06 13:48:19,753 INFO api GET /health -> 404 0ms id=20de1612c0c840a6acca959cd71dfcbe
+2026-12-06 13:48:19,979 INFO api GET /api/statistics -> 200 1ms id=32d90bc24d174613b0f668d799365098
+2026-12-06 13:48:49,759 INFO api GET /health -> 404 0ms id=9ee54ea5a09d481a92db62291029a787
+2026-12-06 13:49:19,765 INFO api GET /health -> 404 0ms id=d36ec51e8ae54f6b84f2017b34353234
+2026-12-06 13:49:49,776 INFO api GET /health -> 404 0ms id=c7a9dab3d82049eea2fa5f8e2efc9757
+2026-12-06 13:50:19,789 INFO api GET /health -> 404 2ms id=b0bf3175dfb147c88b4fac6cb2b8cf41
+2026-12-06 13:50:49,804 INFO api GET /health -> 404 2ms id=7fbcb7a222664edcbd47f5f3fa0e09d9
+2026-12-06 13:51:19,812 INFO api GET /health -> 404 0ms id=486ee5a1d09a44929a4398f50b30bb0f
+2026-12-06 13:51:49,821 INFO api GET /health -> 404 1ms id=4a1a21376e534b2a81ebbbcd310da67e
+2026-12-06 13:52:19,835 INFO api GET /health -> 404 2ms id=f34f26a02f8944eb85642a80c13f1663
+2026-12-06 13:52:49,851 INFO api GET /health -> 404 2ms id=4f7ff31a70b44526bff9343c349097d3
+2026-12-06 13:53:19,886 INFO api GET /health -> 404 1ms id=36b6cc7698744cd0a858d4c3ee8fc6d8
+2026-12-06 13:53:49,902 INFO api GET /health -> 404 3ms id=c73cae674e94473d8dab787e269c4937
+2026-12-06 13:54:19,919 INFO api GET /health -> 404 2ms id=3925f6fd3f8243959334390fd0d34f2c
+2026-12-06 13:54:49,955 INFO api GET /health -> 404 2ms id=13a21c981abd4a0da6981d91e12b16ed
+2026-12-06 13:55:19,966 INFO api GET /health -> 404 0ms id=a1cd7c9d990c413f8fed3bda5c2738cd
+2026-12-06 13:55:49,976 INFO api GET /health -> 404 1ms id=674ca90a73a24f568751f1b67f91a561
+2026-12-06 13:56:20,014 INFO api GET /health -> 404 2ms id=5bd9a860041b499bb43c228a5dd4f714
+2026-12-06 13:56:50,022 INFO api GET /health -> 404 0ms id=0adb085c82f546d1b4d9e3c9f54d1a4a
+2026-12-06 13:57:20,030 INFO api GET /health -> 404 0ms id=5288dfc3bb22426888cbed1d5e6669a1
+2026-12-06 13:57:50,035 INFO api GET /health -> 404 0ms id=582d30cebaad46ae8c6b9cffc021065d
+2026-12-06 13:58:20,046 INFO api GET /health -> 404 1ms id=aaf0a81a03ba43c1b8b31cc1ef20f1d7
+2026-12-06 13:58:50,074 INFO api GET /health -> 404 1ms id=19517257f78f404e949340716fc07763
+2026-12-06 14:18:42,873 INFO api GET /health -> 404 1ms id=4b15552b482c42cab6db10b17700ec3e
+2026-12-06 14:19:12,898 INFO api GET /health -> 404 0ms id=9e0119638ea643c68f09f17a78049626
+2026-12-06 14:19:42,902 INFO api GET /health -> 404 0ms id=b5c960fdaca144daa1a8aa2b391b4d85
+2026-12-06 14:20:12,911 INFO api GET /health -> 404 1ms id=f417746d6ac240489c3fd3fb5b9ccc29
+2026-12-06 15:26:47,824 INFO api GET /health -> 404 1ms id=5309edf41b4343afb0e1fb9bfa796847
+2026-12-06 16:26:42,857 INFO api GET /health -> 404 0ms id=205a68f362ea4e898956a1e28db6b70d
+2026-12-06 17:26:41,858 INFO api GET /health -> 404 1ms id=1978c6ff773942e78db68e255b85ab58
+2026-12-06 18:26:42,114 INFO api GET /health -> 404 0ms id=05f9b2a9379d4647bd928a066bf4a420
+2026-12-06 20:26:46,830 INFO api GET /health -> 404 0ms id=42665848c59a49cd9a5abe02df815dfe
+2026-12-06 21:26:42,452 INFO api GET /health -> 404 0ms id=48de837133af465fb37359bc0710f50f
+2026-12-06 22:26:42,516 INFO api GET /health -> 404 0ms id=d6e8fa4200e14ee9848715a859c6b0c9
+2026-12-06 23:26:42,743 INFO api GET /health -> 404 0ms id=b7c414b3e4af468eb5b3d0ff5687b110
+2026-12-06 23:27:12,749 INFO api GET /health -> 404 0ms id=56eebbc66ec441e58bb0b081984f5471
+2026-12-06 23:27:42,754 INFO api GET /health -> 404 0ms id=3def53fd292d4154bffa313d66b17c54
+2026-12-06 23:28:12,759 INFO api GET /health -> 404 0ms id=89f073b210b646cba437adfdffd9d6ae
+2026-12-06 23:28:42,766 INFO api GET /health -> 404 0ms id=c6d3f5f0e2544fab8e4a908e00e6ac05
+2026-12-06 23:29:12,780 INFO api GET /health -> 404 2ms id=9db552b95324447fad058b3274126ae1
+2026-12-06 23:29:42,796 INFO api GET /health -> 404 2ms id=dfac6713bebe4b58be49b617d3edecfb
+2026-12-06 23:30:12,814 INFO api GET /health -> 404 2ms id=98b4d9e21763454bbfab39efd54b390f
+2026-12-06 23:30:42,834 INFO api GET /health -> 404 2ms id=211e274404fd4c6c82057f49e328ac14
+2026-12-06 23:43:14,037 INFO api GET /health -> 404 7ms id=27783945ca3d4ad5b7f515ceb49cf739
+2026-12-07 13:48:28,019 INFO api GET /health -> 404 0ms id=eaccf620300f4fcd9bf3c9e4785af8d1

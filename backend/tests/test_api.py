@@ -139,6 +139,22 @@ def test_health_no_auth(client):
     assert "cve_embedding" in body["vector_indexes"]
 
 
+def test_cors_preflight_allows_flutter_client_header(client):
+    response = client.options(
+        "/api/health",
+        headers={
+            "Origin": "http://127.0.0.1:8080",
+            "Access-Control-Request-Method": "GET",
+            "Access-Control-Request-Headers": "x-api-key,x-client",
+        },
+    )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://127.0.0.1:8080"
+    allowed = response.headers["access-control-allow-headers"].lower()
+    assert "x-client" in allowed
+    assert "x-api-key" in allowed
+
+
 def test_chat_requires_api_key(client):
     response = client.post("/api/chat", json={"message": "What is CVE-2021-44228?"})
     assert response.status_code == 401

@@ -82,7 +82,14 @@ def create_app() -> FastAPI:
             allow_origins=settings.cors_origin_list,
             allow_credentials=False,
             allow_methods=["GET", "POST", "OPTIONS"],
-            allow_headers=["X-API-Key", "X-Admin-Key", "Content-Type", "Authorization"],
+            allow_headers=[
+                "X-API-Key",
+                "X-Admin-Key",
+                "X-Client",
+                "X-Request-ID",
+                "Content-Type",
+                "Authorization",
+            ],
         )
 
     if settings.enable_rate_limit:
