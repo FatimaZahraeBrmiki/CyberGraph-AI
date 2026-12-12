@@ -1,0 +1,11 @@
+# Optional evaluation dependencies (RAGAS judge for the answer/context layer).
+# Install on top of requirements.txt:
+#   pip install -r requirements.txt -r requirements-eval.txt
+#
+# Pin a known-good RAGAS: the evaluate()/metric API changes between minor
+# versions. If the pinned version fails to resolve for your Python, install
+# the latest ``ragas`` and run ``run_ragas.py --generate-only`` first to make
+# sure the pipeline half works before the judge half.
+ragas>=0.2.6,<0.4
+openai>=1.55
+pandas>=2.1

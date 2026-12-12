@@ -23,7 +23,12 @@ from app.models.evidence import (
     Seed,
     TraversalResult,
 )
-from app.services.citations import EvidenceBuilder, validate_citations
+from app.services.citations import (
+    CitationCheck,
+    EvidenceBuilder,
+    EvidenceBundle,
+    validate_citations,
+)
 from app.services.llm import (
     INJECTION_ANSWER,
     NO_EVIDENCE_ANSWER,
@@ -118,7 +123,9 @@ class RAGService:
             traversal.gaps = list(dict.fromkeys(retrieval.warnings + traversal.gaps))
             retrieval_warnings = retrieval.warnings
             # Build context in the worker thread to keep the event loop free.
-            bundle = await run_in_threadpool(EvidenceBuilder().build, traversal, message)
+            bundle = await run_in_threadpool(
+                EvidenceBuilder().build, traversal, message, processed
+            )
             generation_ms = 0
             generation_started = time.perf_counter()
             if not bundle.items:
@@ -126,13 +133,20 @@ class RAGService:
             answer = await self.llm.generate(message, bundle.context_text)
             generation_ms = int((time.perf_counter() - generation_started) * 1000)
             check = validate_citations(answer, bundle)
-            warnings = list(dict.fromkeys(retrieval_warnings + check.warnings))
+            # The response carries exactly the validated text: citation defects
+            # repaired by the validator are reported in ``warnings``.
+            answer_markdown = finalize_answer(check.text or answer, traversal, check)
+            warnings = list(
+                dict.fromkeys(
+                    retrieval_warnings + self._answer_warnings(bundle, check)
+                )
+            )
             return ChatResponse(
                 conversation_id=conversation,
-                answer_markdown=answer,
+                answer_markdown=answer_markdown,
                 citations=check.citations,
                 graph_paths=self._paths_to_models(traversal.paths),
-                gaps=traversal.gaps,
+                gaps=list(dict.fromkeys(traversal.gaps)),
                 warnings=warnings,
                 timings_ms=Timings(
                     retrieval=retrieval_ms,
@@ -143,7 +157,9 @@ class RAGService:
             )
 
         # Explicit path query.
-        bundle = await run_in_threadpool(EvidenceBuilder().build, traversal, message)
+        bundle = await run_in_threadpool(
+            EvidenceBuilder().build, traversal, message, processed
+        )
         if not bundle.items:
             return self._no_evidence(conversation, processed, 0, 0)
         generation_started = time.perf_counter()
@@ -152,14 +168,35 @@ class RAGService:
         check = validate_citations(answer, bundle)
         return ChatResponse(
             conversation_id=conversation,
-            answer_markdown=answer,
+            answer_markdown=finalize_answer(check.text or answer, traversal, check),
             citations=check.citations,
             graph_paths=self._paths_to_models(traversal.paths),
-            gaps=traversal.gaps,
-            warnings=check.warnings,
+            gaps=list(dict.fromkeys(traversal.gaps)),
+            warnings=self._answer_warnings(bundle, check),
             timings_ms=Timings(generation=generation_ms),
             query_type=processed.query_type,
         )
+
+    def _answer_warnings(self, bundle: EvidenceBundle, check: CitationCheck) -> list[str]:
+        """Client-visible warnings, including what the context budget dropped.
+
+        A truncation must never be silent, so the omitted count is reported.
+        Claim findings stay advisory: they flag a sentence the validator could
+        not tie to its evidence without pretending the answer is invalid.
+        """
+        warnings = list(check.warnings)
+        if bundle.omitted_total:
+            detail = ", ".join(
+                f"{kind}={count}" for kind, count in sorted(bundle.omitted.items())
+            )
+            warnings.append(
+                f"Context budget {bundle.used_chars}/{bundle.budget} characters: "
+                f"{bundle.omitted_total} lower-priority evidence item(s) omitted ({detail})"
+            )
+        for finding in check.claim_warnings:
+            logger.info("Claim check: %s", finding)
+            warnings.append(f"Advisory claim check: {finding}")
+        return warnings
 
     def _path_traversal(self, processed: ProcessedQuery, max_depth: int) -> TraversalResult:
         from_id, to_id = processed.ids[0][0], processed.ids[1][0]
@@ -271,3 +308,27 @@ class RAGService:
             timings_ms=Timings(retrieval=retrieval_ms, expansion=expansion_ms),
             query_type=processed.query_type,
         )
+
+def finalize_answer(answer: str, traversal: TraversalResult, check: CitationCheck) -> str:
+    """Return the answer exactly as it will be displayed and validated.
+
+    The answer is never rewritten to hide a validation problem. The only text
+    added is a deterministic notice when the validator found a factual claim
+    with no evidence marker: instead of inventing a citation, the response says
+    plainly that the claim cannot be justified by the loaded data. The matching
+    warning stays in ``ChatResponse.warnings``.
+    """
+    text = (answer or "").strip()
+    if not check.unsupported_sentences:
+        return text
+    notice = (
+        "> This answer contains {count} sentence(s) that no evidence item could "
+        "justify. They are not asserted as verified facts; check them against the "
+        "sources of the cited evidence."
+    ).format(count=check.unsupported_sentences)
+    if "no evidence item could justify" in text:
+        return text
+    if "## Limits" in text:
+        return text.replace("## Limits", "## Limits\n\n" + notice, 1)
+    return text + "\n\n## Limits\n\n" + notice
+

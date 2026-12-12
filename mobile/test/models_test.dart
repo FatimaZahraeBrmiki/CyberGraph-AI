@@ -9,7 +9,8 @@ void main() {
   group('ChatResponse parsing', () {
     final json = <String, dynamic>{
       'conversation_id': 'conv-1',
-      'answer_markdown': 'CVE-2021-44228 is critical [E1]. It maps to CWE-502 [E2].',
+      'answer_markdown':
+          'CVE-2021-44228 is critical [E1]. It maps to CWE-502 [E2].',
       'citations': [
         {
           'marker': 'E1',
@@ -36,7 +37,11 @@ void main() {
           ],
           'edges': [
             {'type': 'HAS_WEAKNESS', 'source': 'NVD', 'confidence': 'official'},
-            {'type': 'EXPLOITED_BY', 'source': 'MITRE CWE+CAPEC', 'confidence': 'official'},
+            {
+              'type': 'EXPLOITED_BY',
+              'source': 'MITRE CWE+CAPEC',
+              'confidence': 'official',
+            },
           ],
         },
       ],
@@ -56,6 +61,21 @@ void main() {
       expect(response.gaps, isNotEmpty);
       expect(response.timings.total, 1542);
       expect(response.queryType, 'lookup');
+    });
+
+    test('shows every gap and warning once', () {
+      final repeated = Map<String, dynamic>.of(json)
+        ..['gaps'] = [
+          'No ATT&CK technique is mapped from CAPEC-586.',
+          'No ATT&CK technique is mapped from CAPEC-586.',
+        ]
+        ..['warnings'] = [
+          '1 sentence has no evidence marker',
+          '  1 sentence has no evidence marker  ',
+        ];
+      final response = ChatResponse.fromJson(repeated);
+      expect(response.gaps, hasLength(1));
+      expect(response.warnings, hasLength(1));
     });
 
     test('formats a labelled relationship chain', () {
@@ -92,13 +112,20 @@ void main() {
           {
             'type': 'EXPLOITED_BY',
             'direction': 'out',
-            'target': {'id': 'CAPEC-586', 'type': 'CAPEC', 'name': 'Object Injection'},
+            'target': {
+              'id': 'CAPEC-586',
+              'type': 'CAPEC',
+              'name': 'Object Injection',
+            },
             'source': 'MITRE CAPEC',
             'confidence': 'official',
           },
         ],
         'sources': [
-          {'name': 'MITRE CWE', 'url': 'https://cwe.mitre.org/data/definitions/502.html'},
+          {
+            'name': 'MITRE CWE',
+            'url': 'https://cwe.mitre.org/data/definitions/502.html',
+          },
         ],
         'truncated': false,
       });
@@ -114,7 +141,11 @@ void main() {
         'relationships': {'HAS_WEAKNESS': 43, 'EXPLOITED_BY': 1212},
         'last_ingestion': '2026-12-03T12:15:55Z',
         'sources': [
-          {'name': 'nvd', 'version_or_date': '2026-12-03T12:14:57Z', 'sha256': 'abc'},
+          {
+            'name': 'nvd',
+            'version_or_date': '2026-12-03T12:14:57Z',
+            'sha256': 'abc',
+          },
         ],
         'models': {'llm': 'qwen3.5:4b', 'embedding': 'BAAI/bge-small-en-v1.5'},
       });
@@ -135,7 +166,9 @@ void main() {
           preview: 'It is a critical Log4j vulnerability.',
         ),
       ];
-      final decoded = RecentConversation.decodeList(RecentConversation.encodeList(items));
+      final decoded = RecentConversation.decodeList(
+        RecentConversation.encodeList(items),
+      );
       expect(decoded.single.id, 'conv-1');
       expect(decoded.single.firstMessage, contains('CVE-2021-44228'));
     });
@@ -148,12 +181,58 @@ void main() {
 
   group('Citation links', () {
     test('converts evidence markers into tappable internal links', () {
-      final text = linkifyCitations('Critical [E1] and mapped [E12]. Not a link [E1](x).');
+      final text = linkifyCitations(
+        'Critical [E1] and mapped [E12]. Not a link [E1](x).',
+      );
       expect(text, contains('[E1](cg://cite/E1)'));
       expect(text, contains('[E12](cg://cite/E12)'));
       expect(citationMarkerFromHref('cg://cite/E4'), 'E4');
       expect(citationMarkerFromHref('https://example.org'), isNull);
       expect(citationMarkerFromHref(null), isNull);
+    });
+
+    test('splits merged markers that exist in the bundle', () {
+      const answer = 'Critical [E1E2] and mapped [E2].';
+      final text = linkifyCitations(answer, knownMarkers: ['E1', 'E2']);
+      expect(text, contains('[E1](cg://cite/E1) [E2](cg://cite/E2)'));
+      expect(text, isNot(contains('[E1E2]')));
+    });
+
+    test('closes a truncated marker at the end of a sentence', () {
+      final text = linkifyCitations('Critical [E1', knownMarkers: ['E1']);
+      expect(text, 'Critical [E1](cg://cite/E1)');
+    });
+
+    test('closes a truncated marker before punctuation', () {
+      final text = linkifyCitations(
+        'Critical [E1, according to NVD.',
+        knownMarkers: ['E1'],
+      );
+      expect(text, 'Critical [E1](cg://cite/E1), according to NVD.');
+    });
+
+    test('leaves a truncated unknown marker untouched', () {
+      final text = linkifyCitations(
+        'Critical [E9, according to NVD.',
+        knownMarkers: ['E1'],
+      );
+      expect(text, 'Critical [E9, according to NVD.');
+    });
+
+    test('never invents a link for an unknown marker', () {
+      const answer = 'Critical [E1E99].';
+      final text = linkifyCitations(answer, knownMarkers: ['E1', 'E2']);
+      expect(text, answer);
+      expect(unresolvedCitationMarkers(answer, ['E1', 'E2']), {'E99'});
+    });
+
+    test('keeps multiple citations separate', () {
+      final text = linkifyCitations(
+        'Weakness [E2] [E3].',
+        knownMarkers: ['E2', 'E3'],
+      );
+      expect(text, 'Weakness [E2](cg://cite/E2) [E3](cg://cite/E3).');
+      expect(unresolvedCitationMarkers(text, ['E2', 'E3']), isEmpty);
     });
   });
 }

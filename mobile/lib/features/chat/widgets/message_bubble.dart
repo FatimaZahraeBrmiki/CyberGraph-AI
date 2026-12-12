@@ -121,7 +121,9 @@ class _AssistantBubble extends StatelessWidget {
     final sections = splitInferredConclusions(message.text);
     final factual = sections.factual;
     final inferred = sections.inferred;
-    final hasInferredEdges = message.graphPaths.any((path) => path.hasInferredEdges);
+    final hasInferredEdges = message.graphPaths.any(
+      (path) => path.hasInferredEdges,
+    );
     final hasWarnings = message.warnings.isNotEmpty;
     final hasGaps = message.gaps.isNotEmpty;
 
@@ -164,7 +166,11 @@ class _AssistantBubble extends StatelessWidget {
                         ),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(Icons.hub_outlined, size: 14, color: Colors.white),
+                      child: const Icon(
+                        Icons.hub_outlined,
+                        size: 14,
+                        color: Colors.white,
+                      ),
                     ),
                     const SizedBox(width: 8),
                     Text(
@@ -177,15 +183,23 @@ class _AssistantBubble extends StatelessWidget {
                     const SizedBox(width: 8),
                     if (inferred != null)
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFB45309).withValues(alpha: 0.10),
+                          color: const Color(0xFFB45309)
+                              .withValues(alpha: 0.10),
                           borderRadius: BorderRadius.circular(5),
                         ),
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.auto_awesome, size: 9, color: Color(0xFFB45309)),
+                            Icon(
+                              Icons.auto_awesome,
+                              size: 9,
+                              color: Color(0xFFB45309),
+                            ),
                             SizedBox(width: 3),
                             Text(
                               'includes inference',
@@ -282,6 +296,8 @@ class _AssistantBubble extends StatelessWidget {
                         ),
                     ],
                   ),
+                  const SizedBox(height: 8),
+                  _CitationSources(citations: message.citations),
                 ],
                 if (message.graphPaths.isNotEmpty) ...[
                   const SizedBox(height: 10),
@@ -298,11 +314,15 @@ class _AssistantBubble extends StatelessWidget {
                   runSpacing: 5,
                   children: [
                     if (message.queryType != null)
-                      _MetaPill(icon: Icons.tune, label: 'type: ${message.queryType}'),
+                      _MetaPill(
+                        icon: Icons.tune,
+                        label: 'type: ${message.queryType}',
+                      ),
                     if (message.timings.total > 0)
                       _MetaPill(
                         icon: Icons.timer_outlined,
-                        label: '${message.timings.total} ms'
+                        label:
+                            '${message.timings.total} ms'
                             ' · retrieval ${message.timings.retrieval}'
                             ' · generation ${message.timings.generation}',
                       ),
@@ -341,7 +361,9 @@ class _AssistantBubble extends StatelessWidget {
                       tooltip: 'Copy answer',
                       visualDensity: VisualDensity.compact,
                       onPressed: () async {
-                        await Clipboard.setData(ClipboardData(text: message.text));
+                        await Clipboard.setData(
+                          ClipboardData(text: message.text),
+                        );
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(content: Text('Answer copied')),
@@ -360,6 +382,51 @@ class _AssistantBubble extends StatelessWidget {
   }
 }
 
+/// Evidence markers with the official source each one points at.
+class _CitationSources extends StatelessWidget {
+  const _CitationSources({required this.citations});
+
+  final List<Citation> citations;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(9, 7, 9, 8),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: scheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Official sources',
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.3,
+            ),
+          ),
+          const SizedBox(height: 4),
+          for (final citation in citations)
+            CitationSourceRow(citation: citation),
+        ],
+      ),
+    );
+  }
+}
+
+/// Renders the answer Markdown with tappable evidence markers.
+///
+/// Rendering is deliberately kept simple: Markdown parsing happens inside
+/// `MarkdownBody`, and every input that reaches it is normalised by
+/// `linkifyCitations`. The citation regular expressions are covered by tests
+/// because an invalid expression fails at build time on Flutter Web and would
+/// replace the answer with the framework's grey release-mode error box.
 class _MarkdownBlock extends StatelessWidget {
   const _MarkdownBlock({
     required this.markdown,
@@ -376,7 +443,10 @@ class _MarkdownBlock extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return MarkdownBody(
-      data: linkifyCitations(markdown),
+      data: linkifyCitations(
+        markdown,
+        knownMarkers: citations.map((citation) => citation.marker),
+      ),
       selectable: true,
       onTapLink: (text, href, title) {
         if (href == null) return;
@@ -434,7 +504,9 @@ class _MarkdownBlock extends StatelessWidget {
         horizontalRuleDecoration: BoxDecoration(
           border: Border(top: BorderSide(color: scheme.outlineVariant)),
         ),
-        tableHead: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700),
+        tableHead: theme.textTheme.labelSmall?.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
         tableBorder: TableBorder.all(color: scheme.outlineVariant),
         tableCellsPadding: const EdgeInsets.all(6),
       ),
@@ -519,7 +591,11 @@ class _MetaPill extends StatelessWidget {
         Flexible(
           child: Text(
             label,
-            style: TextStyle(fontSize: 9.5, color: tint, fontWeight: FontWeight.w500),
+            style: TextStyle(
+              fontSize: 9.5,
+              color: tint,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ),
       ],
@@ -565,8 +641,11 @@ class _NoticeCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style:
-                      TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color),
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: color,
+                  ),
                 ),
               ),
             ],
@@ -583,13 +662,19 @@ class _NoticeCard extends StatelessWidget {
                     child: Container(
                       width: 3,
                       height: 3,
-                      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                      decoration: BoxDecoration(
+                        color: color,
+                        shape: BoxShape.circle,
+                      ),
                     ),
                   ),
                   Expanded(
                     child: Text(
                       line,
-                      style: theme.textTheme.bodySmall?.copyWith(height: 1.4, fontSize: 11.5),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        height: 1.4,
+                        fontSize: 11.5,
+                      ),
                     ),
                   ),
                 ],

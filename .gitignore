@@ -44,3 +44,18 @@ mobile/linux/flutter/ephemeral/
 Thumbs.db
 .idea/
 .vscode/
+
+# Local diagnostics / temporary artifacts
+backend/.probe_edit.txt
+backend/.pytest_diag.log
+backend/.scratch_*.py
+backend/.tt_probe/
+backend/backend_probe_a.txt
+backend/pip-*/
+backend/pip_*.log
+backend/pytest-of-user/
+backend/res.txt
+backend/tmp_compare.py
+coll.txt
+pytest_final.log
+pytest_junit.xml

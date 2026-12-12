@@ -19,6 +19,7 @@ class ChatState {
     this.error,
     this.failedQuestion,
     this.savedLocally = false,
+    this.storageError,
   });
 
   final List<ChatMessage> messages;
@@ -28,6 +29,10 @@ class ChatState {
   final String? error;
   final String? failedQuestion;
   final bool savedLocally;
+
+  /// Set when the answer was generated but could not be stored on this
+  /// device. It is reported, never used to hide the answer itself.
+  final String? storageError;
 
   bool get isEmpty => messages.isEmpty;
 
@@ -46,6 +51,7 @@ class ChatState {
     String? error,
     String? failedQuestion,
     bool? savedLocally,
+    String? storageError,
     bool clearError = false,
     bool clearConversation = false,
   }) {
@@ -57,18 +63,25 @@ class ChatState {
       error: clearError ? null : (error ?? this.error),
       failedQuestion: clearError ? null : (failedQuestion ?? this.failedQuestion),
       savedLocally: savedLocally ?? this.savedLocally,
+      storageError: storageError ?? this.storageError,
     );
   }
 }
 
 class ChatNotifier extends Notifier<ChatState> {
+  /// Upper bound for one generation, enforced by the UI as well as by the
+  /// transport so a stalled connection can never leave the chat spinning.
+  static const answerTimeout = Duration(minutes: 10);
+
   Timer? _slowTimer;
+  Timer? _watchdog;
   CancelToken? _cancelToken;
 
   @override
   ChatState build() {
     ref.onDispose(() {
       _slowTimer?.cancel();
+      _watchdog?.cancel();
       _cancelToken?.cancel();
     });
     return const ChatState();
@@ -76,6 +89,7 @@ class ChatNotifier extends Notifier<ChatState> {
 
   void reset() {
     _slowTimer?.cancel();
+    _watchdog?.cancel();
     _cancelToken?.cancel();
     _cancelToken = null;
     state = const ChatState();
@@ -93,6 +107,7 @@ class ChatNotifier extends Notifier<ChatState> {
 
   void loadConversation(Conversation conversation) {
     _slowTimer?.cancel();
+    _watchdog?.cancel();
     _cancelToken?.cancel();
     _cancelToken = null;
     state = ChatState(
@@ -123,6 +138,23 @@ class ChatNotifier extends Notifier<ChatState> {
       if (state.sending && !state.slow) state = state.copyWith(slow: true);
     });
 
+    // Hard ceiling on a single generation. The transport timeout is ten
+    // minutes; this watchdog guarantees the spinner can never run forever,
+    // even if a proxy keeps the socket open without sending a body.
+    _watchdog?.cancel();
+    _watchdog = Timer(answerTimeout, () {
+      if (!state.sending) return;
+      _cancelToken?.cancel('Answer timeout');
+      _slowTimer?.cancel();
+      state = state.copyWith(
+        sending: false,
+        slow: false,
+        error: 'Request timed out: no answer after '
+            '${answerTimeout.inMinutes} minutes. The question is kept so you can retry.',
+        failedQuestion: trimmed,
+      );
+    });
+
     try {
       final response = await ref.read(chatRepositoryProvider).ask(
             message: trimmed,
@@ -130,11 +162,13 @@ class ChatNotifier extends Notifier<ChatState> {
             cancelToken: _cancelToken,
           );
       _slowTimer?.cancel();
+      _watchdog?.cancel();
       if (response.answerMarkdown.trim().isEmpty) {
         state = state.copyWith(
           sending: false,
           slow: false,
-          error: 'The backend returned an empty answer.',
+          error: 'The backend returned an empty answer: answer_markdown was blank. '
+              'The question is kept so you can retry.',
           failedQuestion: trimmed,
         );
         return;
@@ -161,36 +195,51 @@ class ChatNotifier extends Notifier<ChatState> {
         if (state.conversationId == conversationId) {
           state = state.copyWith(savedLocally: true);
         }
-      } catch (_) {
+      } catch (error) {
         // A local storage failure must not hide a successfully generated,
-        // grounded answer. The conversation remains in memory.
+        // grounded answer. The conversation remains in memory, and the
+        // failure is reported on the state instead of being discarded.
+        if (state.conversationId == conversationId) {
+          state = state.copyWith(
+            storageError: 'The answer could not be saved on this device: '
+                '${_describe(error)}',
+          );
+        }
       }
     } on RequestCancelledException {
       _slowTimer?.cancel();
-      state = state.copyWith(
-        sending: false,
-        slow: false,
-        error: 'Generation was stopped before an answer was returned. '
-            'The question is kept so you can retry it.',
-        failedQuestion: trimmed,
-      );
+      // A watchdog cancellation already wrote its own, more precise error.
+      if (state.error == null) {
+        state = state.copyWith(
+          sending: false,
+          slow: false,
+          error: 'Generation was stopped before an answer was returned. '
+              'The question is kept so you can retry it.',
+          failedQuestion: trimmed,
+        );
+      }
     } on AppException catch (error) {
       _slowTimer?.cancel();
-      state = state.copyWith(
-        sending: false,
-        slow: false,
-        error: '${error.title}: ${error.message}',
-        failedQuestion: trimmed,
-      );
-    } catch (_) {
+      if (state.error == null) {
+        state = state.copyWith(
+          sending: false,
+          slow: false,
+          error: '${error.title}: ${error.message}',
+          failedQuestion: trimmed,
+        );
+      }
+    } catch (error) {
       _slowTimer?.cancel();
+      // Never swallowed: the raw failure is kept on the state so the UI can
+      // show what actually went wrong instead of a generic sentence.
       state = state.copyWith(
         sending: false,
         slow: false,
-        error: 'An unexpected error occurred. Please retry.',
+        error: 'Unexpected error: ${_describe(error)}',
         failedQuestion: trimmed,
       );
     } finally {
+      _watchdog?.cancel();
       _cancelToken = null;
     }
   }
@@ -219,6 +268,14 @@ class ChatNotifier extends Notifier<ChatState> {
 
   String _fallbackConversationId() {
     return 'local-${DateTime.now().microsecondsSinceEpoch}';
+  }
+
+  /// One readable line for an unexpected failure. The stack trace stays out of
+  /// the UI; the message itself is kept so the cause is visible.
+  static String _describe(Object error) {
+    final raw = error.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (raw.isEmpty) return 'unknown failure';
+    return raw.length > 240 ? '${raw.substring(0, 240)}…' : raw;
   }
 }
 

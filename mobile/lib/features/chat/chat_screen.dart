@@ -18,7 +18,11 @@ import 'widgets/message_bubble.dart';
 import 'widgets/typing_indicator.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
-  const ChatScreen({super.key, this.initialQuestion, this.initialConversationId});
+  const ChatScreen({
+    super.key,
+    this.initialQuestion,
+    this.initialConversationId,
+  });
 
   final String? initialQuestion;
   final String? initialConversationId;
@@ -62,7 +66,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   void _onScroll() {
     if (!_scroll.hasClients) return;
-    final remaining = _scroll.position.maxScrollExtent - _scroll.position.pixels;
+    final remaining =
+        _scroll.position.maxScrollExtent - _scroll.position.pixels;
     final show = remaining > 180;
     if (show != _showScrollDown) setState(() => _showScrollDown = show);
   }
@@ -77,7 +82,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         if (match == null) {
           ScaffoldMessenger.maybeOf(context)?.showSnackBar(
             const SnackBar(
-              content: Text('That conversation is no longer stored on this device.'),
+              content: Text(
+                'That conversation is no longer stored on this device.',
+              ),
             ),
           );
           return;
@@ -162,7 +169,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       width: 38,
                       height: 38,
                       decoration: BoxDecoration(
-                        color: entityColor(citation.entityType).withValues(alpha: 0.12),
+                        color: entityColor(citation.entityType)
+                            .withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
@@ -181,12 +189,18 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                             style: theme.textTheme.titleMedium,
                           ),
                           const SizedBox(height: 3),
-                          EntityTypeBadge(type: citation.entityType, compact: true),
+                          EntityTypeBadge(
+                            type: citation.entityType,
+                            compact: true,
+                          ),
                         ],
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: theme.colorScheme.primaryContainer,
                         borderRadius: BorderRadius.circular(7),
@@ -204,7 +218,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 const SizedBox(height: 14),
                 _SheetRow(label: 'Source', value: citation.source),
                 if (citation.relationship != null)
-                  _SheetRow(label: 'Relationship', value: citation.relationship!),
+                  _SheetRow(
+                    label: 'Relationship',
+                    value: citation.relationship!,
+                  ),
                 if (citation.url != null) ...[
                   const SizedBox(height: 4),
                   SelectableText(
@@ -222,7 +239,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     FilledButton.tonalIcon(
                       onPressed: () {
                         Navigator.pop(sheetContext);
-                        context.push('/entity?id=${Uri.encodeComponent(citation.entityId)}');
+                        context.push(
+                          '/entity?id=${Uri.encodeComponent(citation.entityId)}',
+                        );
                       },
                       icon: const Icon(Icons.description_outlined, size: 18),
                       label: const Text('Entity details'),
@@ -230,14 +249,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     OutlinedButton.icon(
                       onPressed: () {
                         Navigator.pop(sheetContext);
-                        context.push('/explorer?id=${Uri.encodeComponent(citation.entityId)}');
+                        context.push(
+                          '/explorer?id=${Uri.encodeComponent(citation.entityId)}',
+                        );
                       },
                       icon: const Icon(Icons.hub_outlined, size: 18),
                       label: const Text('Explore'),
                     ),
                     if (citation.url != null)
                       OutlinedButton.icon(
-                        onPressed: () => openExternalUrl(sheetContext, citation.url),
+                        onPressed: () =>
+                            openExternalUrl(sheetContext, citation.url),
                         icon: const Icon(Icons.public, size: 18),
                         label: const Text('Official source'),
                       ),
@@ -268,8 +290,18 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
 
     ref.listen<ChatState>(chatProvider, (previous, next) {
-      if (next.messages.length != _lastMessageCount || next.sending != previous?.sending) {
-        _lastMessageCount = next.messages.length;
+      final grew = next.messages.length != _lastMessageCount;
+      if (grew) _lastMessageCount = next.messages.length;
+
+      // The assistant bubble replaces the typing indicator at the same list
+      // index. Keeping the current offset therefore reveals the top of the
+      // answer. Scrolling to the end of the list would jump past a long answer
+      // to its evidence and data-gap cards, leaving only metadata on screen.
+      final newAnswer =
+          grew && next.messages.isNotEmpty && !next.messages.last.isUser;
+      if (newAnswer) return;
+
+      if (grew || next.sending != previous?.sending) {
         _scrollToBottom();
       }
     });
@@ -381,6 +413,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 ),
               ),
             ),
+          if (state.storageError != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: InlineNotice(
+                icon: Icons.save_outlined,
+                color: scheme.tertiary,
+                title: 'Answer not saved on this device',
+                message: state.storageError!,
+              ),
+            ),
           _Composer(
             controller: _input,
             focusNode: _focus,
@@ -485,7 +527,10 @@ class _Composer extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(13),
                                     ),
                                   ),
-                                  child: const Icon(Icons.stop_rounded, size: 21),
+                                  child: const Icon(
+                                    Icons.stop_rounded,
+                                    size: 21,
+                                  ),
                                 ),
                               ),
                             );
@@ -502,7 +547,10 @@ class _Composer extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(13),
                                 ),
                               ),
-                              child: const Icon(Icons.arrow_upward_rounded, size: 21),
+                              child: const Icon(
+                                Icons.arrow_upward_rounded,
+                                size: 21,
+                              ),
                             ),
                           );
                         },
@@ -657,13 +705,19 @@ class _EmptyChat extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.info_outline, size: 18, color: scheme.primary),
+                        Icon(
+                          Icons.info_outline,
+                          size: 18,
+                          color: scheme.primary,
+                        ),
                         const SizedBox(width: 9),
                         Expanded(
                           child: Text(
                             '${AppConfig.localHistoryDisclosure} Inferred conclusions are '
                             'labelled separately from official graph facts.',
-                            style: theme.textTheme.bodySmall?.copyWith(height: 1.5),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              height: 1.5,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 8),

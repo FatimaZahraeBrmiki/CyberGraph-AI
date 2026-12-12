@@ -1,0 +1,383 @@
+{
+  "generated_at": "2026-12-12T19:11:05.960457+00:00",
+  "status": "executed",
+  "provider": "gemini",
+  "generator_model": "gemini-3.1-flash-lite",
+  "judge_model": "gemini-3.5-flash-lite",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "questions": 21,
+  "run": {
+    "fingerprint": "20c12527b9edc1f2",
+    "git_commit": "fa32f315080756031f1c2805a66c69ab2723045b",
+    "benchmark": "C:\\Users\\user\\AndroidStudioProjects\\p03\\backend\\tests\\eval\\benchmark.yaml",
+    "benchmark_sha256": "61d9be16e2687b5a2ef72cfcdc0b729f6ca321972483347d74d264dca561c022",
+    "dataset": "..\\reports\\ragas\\v2\\ragas_dataset.json",
+    "dataset_sha256": "83ac976a9495d5304d815889051989d8fce6654bb148438e7b57f68708a64f88",
+    "judge_temperature": 0.0,
+    "max_workers": 1,
+    "max_depth": 4,
+    "include_derived": false,
+    "metrics": [
+      "answer_relevancy",
+      "context_recall",
+      "faithfulness"
+    ],
+    "score_checkpoint": "..\\reports\\ragas\\v2\\scores.jsonl"
+  },
+  "by_category": {
+    "analytics": {
+      "answer_relevancy": 0.83,
+      "context_recall": 0.0,
+      "faithfulness": 0.8428
+    },
+    "backward_filter": {
+      "answer_relevancy": 0.0,
+      "context_recall": 0.8334,
+      "faithfulness": 1.0
+    },
+    "entity_lookup": {
+      "answer_relevancy": 0.9269,
+      "context_recall": 1.0,
+      "faithfulness": 0.8194
+    },
+    "filter": {
+      "answer_relevancy": 0.8791,
+      "context_recall": 0.8,
+      "faithfulness": 0.6667
+    },
+    "multi_hop": {
+      "answer_relevancy": 0.8396,
+      "context_recall": 0.4167,
+      "faithfulness": 1.0
+    },
+    "path": {
+      "answer_relevancy": 0.8576,
+      "context_recall": 0.6667,
+      "faithfulness": 1.0
+    },
+    "relationship": {
+      "answer_relevancy": 0.8716,
+      "context_recall": 0.8185,
+      "faithfulness": 0.6995
+    },
+    "trap": {
+      "answer_relevancy": 0.871,
+      "context_recall": 0.75,
+      "faithfulness": 0.1429
+    }
+  },
+  "ragas_version": "0.3.9",
+  "scored_questions": 21,
+  "repeats": 2,
+  "aggregate": {
+    "answer_relevancy": 0.8401,
+    "context_recall": 0.7626,
+    "faithfulness": 0.7623
+  },
+  "aggregate_std": {
+    "answer_relevancy": 0.0007,
+    "context_recall": 0.0112,
+    "faithfulness": 0.0203
+  },
+  "coverage": {
+    "answer_relevancy": 21,
+    "context_recall": 21,
+    "faithfulness": 21
+  },
+  "per_question": [
+    {
+      "id": "q01",
+      "category": "entity_lookup",
+      "question": "What is CVE-2021-44228 and why is it critical?",
+      "n_contexts": 44,
+      "n_citations": 10,
+      "query_type": "definition",
+      "answer_relevancy": 0.8527,
+      "answer_relevancy_std": 0.0156,
+      "context_recall": 1.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.75,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q02",
+      "category": "relationship",
+      "question": "Which weaknesses are associated with CVE-2021-44228?",
+      "n_contexts": 44,
+      "n_citations": 6,
+      "query_type": "multihop",
+      "answer_relevancy": 0.932,
+      "answer_relevancy_std": 0.0,
+      "context_recall": 1.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.5,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q03",
+      "category": "entity_lookup",
+      "question": "Is CVE-2021-44228 in CISA KEV and when was it added?",
+      "n_contexts": 41,
+      "n_citations": 1,
+      "query_type": "lookup",
+      "answer_relevancy": 0.9698,
+      "answer_relevancy_std": 0.0,
+      "context_recall": 1.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 1.0,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q04",
+      "category": "entity_lookup",
+      "question": "What is the EPSS score of CVE-2021-44228?",
+      "n_contexts": 41,
+      "n_citations": 1,
+      "query_type": "definition",
+      "answer_relevancy": 0.9982,
+      "answer_relevancy_std": 0.0,
+      "context_recall": 1.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.3333,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q05",
+      "category": "entity_lookup",
+      "question": "What is CWE-79?",
+      "n_contexts": 36,
+      "n_citations": 7,
+      "query_type": "definition",
+      "answer_relevancy": 0.9225,
+      "answer_relevancy_std": 0.0211,
+      "context_recall": 1.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 1.0,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q06",
+      "category": "relationship",
+      "question": "What attack patterns exploit CWE-79?",
+      "n_contexts": 44,
+      "n_citations": 7,
+      "query_type": "multihop",
+      "answer_relevancy": 0.9316,
+      "answer_relevancy_std": 0.0011,
+      "context_recall": 1.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.8445,
+      "faithfulness_std": 0.0629
+    },
+    {
+      "id": "q07",
+      "category": "entity_lookup",
+      "question": "What is CWE-502?",
+      "n_contexts": 40,
+      "n_citations": 2,
+      "query_type": "definition",
+      "answer_relevancy": 0.8549,
+      "answer_relevancy_std": 0.0078,
+      "context_recall": 1.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 1.0,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q08",
+      "category": "relationship",
+      "question": "Which CAPEC patterns relate to CWE-502?",
+      "n_contexts": 41,
+      "n_citations": 2,
+      "query_type": "multihop",
+      "answer_relevancy": 0.886,
+      "answer_relevancy_std": 0.0037,
+      "context_recall": 1.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 1.0,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q09",
+      "category": "relationship",
+      "question": "Which ATT&CK techniques map to CAPEC-1?",
+      "n_contexts": 41,
+      "n_citations": 3,
+      "query_type": "multihop",
+      "answer_relevancy": 0.9277,
+      "answer_relevancy_std": 0.0141,
+      "context_recall": 0.75,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.75,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q10",
+      "category": "relationship",
+      "question": "What mitigations exist for T1190?",
+      "n_contexts": 28,
+      "n_citations": 8,
+      "query_type": "multihop",
+      "answer_relevancy": 0.813,
+      "answer_relevancy_std": 0.0253,
+      "context_recall": 1.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 1.0,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q11",
+      "category": "relationship",
+      "question": "Which groups use T1190?",
+      "n_contexts": 25,
+      "n_citations": 16,
+      "query_type": "multihop",
+      "answer_relevancy": 0.8195,
+      "answer_relevancy_std": 0.0085,
+      "context_recall": 0.7143,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.7613,
+      "faithfulness_std": 0.0161
+    },
+    {
+      "id": "q12",
+      "category": "entity_lookup",
+      "question": "What is mitigation M1051?",
+      "n_contexts": 27,
+      "n_citations": 1,
+      "query_type": "definition",
+      "answer_relevancy": 0.9633,
+      "answer_relevancy_std": 0.0053,
+      "context_recall": 1.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.8334,
+      "faithfulness_std": 0.2357
+    },
+    {
+      "id": "q13",
+      "category": "relationship",
+      "question": "What techniques does group G0016 use?",
+      "n_contexts": 26,
+      "n_citations": 17,
+      "query_type": "multihop",
+      "answer_relevancy": 0.7736,
+      "answer_relevancy_std": 0.02,
+      "context_recall": 0.3333,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.15,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q14",
+      "category": "filter",
+      "question": "Which Log4j CVEs are known to be exploited?",
+      "n_contexts": 44,
+      "n_citations": 1,
+      "query_type": "lookup",
+      "answer_relevancy": 0.8791,
+      "answer_relevancy_std": 0.0,
+      "context_recall": 0.8,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.6667,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q15",
+      "category": "multi_hop",
+      "question": "Mitigations for the weaknesses behind Log4Shell and groups using related techniques",
+      "n_contexts": 52,
+      "n_citations": 5,
+      "query_type": "multihop",
+      "answer_relevancy": 0.8396,
+      "answer_relevancy_std": 0.0001,
+      "context_recall": 0.4167,
+      "context_recall_std": 0.0,
+      "faithfulness": 1.0,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q16",
+      "category": "backward_filter",
+      "question": "Which KEV CVEs with CWE-79 exist?",
+      "n_contexts": 29,
+      "n_citations": 0,
+      "query_type": "lookup",
+      "answer_relevancy": 0.0,
+      "answer_relevancy_std": 0.0,
+      "context_recall": 0.8334,
+      "context_recall_std": 0.2357,
+      "faithfulness": 1.0,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q17",
+      "category": "relationship",
+      "question": "Which packages are affected by CVE-2021-44228?",
+      "n_contexts": 44,
+      "n_citations": 5,
+      "query_type": "lookup",
+      "answer_relevancy": 0.8896,
+      "answer_relevancy_std": 0.0,
+      "context_recall": 0.75,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.5903,
+      "faithfulness_std": 0.0491
+    },
+    {
+      "id": "q18",
+      "category": "analytics",
+      "question": "Which CVEs have EPSS > 0.9?",
+      "n_contexts": 22,
+      "n_citations": 3,
+      "query_type": "analytics",
+      "answer_relevancy": 0.8665,
+      "answer_relevancy_std": 0.0025,
+      "context_recall": 0.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 1.0,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q19",
+      "category": "path",
+      "question": "What is the path between CWE-502 and any ATT&CK technique?",
+      "n_contexts": 39,
+      "n_citations": 1,
+      "query_type": "multihop",
+      "answer_relevancy": 0.8576,
+      "answer_relevancy_std": 0.0082,
+      "context_recall": 0.6667,
+      "context_recall_std": 0.0,
+      "faithfulness": 1.0,
+      "faithfulness_std": 0.0
+    },
+    {
+      "id": "q20",
+      "category": "analytics",
+      "question": "Which techniques have the most mitigations?",
+      "n_contexts": 26,
+      "n_citations": 11,
+      "query_type": "analytics",
+      "answer_relevancy": 0.7935,
+      "answer_relevancy_std": 0.0,
+      "context_recall": 0.0,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.6857,
+      "faithfulness_std": 0.1616
+    },
+    {
+      "id": "q21",
+      "category": "trap",
+      "question": "Does Group G0016 have anything to do with CVE-2021-44228?",
+      "n_contexts": 33,
+      "n_citations": 0,
+      "query_type": "lookup",
+      "answer_relevancy": 0.871,
+      "answer_relevancy_std": 0.0,
+      "context_recall": 0.75,
+      "context_recall_std": 0.0,
+      "faithfulness": 0.1429,
+      "faithfulness_std": 0.0
+    }
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "max_nodes": 200,
+  "max_context_chars": 9000,
+  "questions": [
+    {
+      "id": "q01",
+      "category": "entity_lookup",
+      "question": "What is CVE-2021-44228 and why is it critical?",
+      "query_type": "definition",
+      "seeds": [
+        "CVE-2021-44228",
+        "CVE-2021-1789",
+        "CVE-2021-1906",
+        "CVE-2021-44207",
+        "CVE-2021-1905",
+        "CVE-2021-44529",
+        "CVE-2021-22681",
+        "CVE-2021-30983",
+        "CVE-2021-43226",
+        "CWE-778",
+        "CWE-707",
+        "CAPEC-187"
+      ],
+      "n_traversal_nodes": 154,
+      "n_traversal_edges": 173,
+      "context_chars": 10786,
+      "n_context_items": 47,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 55
+    },
+    {
+      "id": "q02",
+      "category": "relationship",
+      "question": "Which weaknesses are associated with CVE-2021-44228?",
+      "query_type": "multihop",
+      "seeds": [
+        "CVE-2021-44228",
+        "CVE-2021-44207",
+        "CVE-2021-44529",
+        "CVE-2023-44221",
+        "CVE-2021-44515",
+        "CVE-2021-1905",
+        "CVE-2021-1906",
+        "CVE-2021-22681",
+        "CVE-2021-44077",
+        "CAPEC-187",
+        "CWE-225",
+        "CWE-592"
+      ],
+      "n_traversal_nodes": 144,
+      "n_traversal_edges": 157,
+      "context_chars": 10791,
+      "n_context_items": 48,
+      "n_expected_edges": 4,
+      "graph_edges_found": 4,
+      "prompt_edges_found": 4,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 46
+    },
+    {
+      "id": "q03",
+      "category": "entity_lookup",
+      "question": "Is CVE-2021-44228 in CISA KEV and when was it added?",
+      "query_type": "lookup",
+      "seeds": [
+        "CVE-2021-44228",
+        "CVE-2021-30983",
+        "CVE-2021-44529",
+        "CVE-2021-44207",
+        "CVE-2021-1905",
+        "CVE-2021-42292",
+        "CVE-2021-36948",
+        "CVE-2021-22054",
+        "CVE-2021-27059",
+        "CAPEC-451",
+        "CVE-2021-45046",
+        "CAPEC-450"
+      ],
+      "n_traversal_nodes": 130,
+      "n_traversal_edges": 138,
+      "context_chars": 10776,
+      "n_context_items": 45,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 46
+    },
+    {
+      "id": "q04",
+      "category": "entity_lookup",
+      "question": "What is the EPSS score of CVE-2021-44228?",
+      "query_type": "definition",
+      "seeds": [
+        "CVE-2021-44228",
+        "CVE-2021-30983",
+        "CVE-2021-44207",
+        "CVE-2021-1906",
+        "CVE-2021-20023",
+        "CVE-2021-1905",
+        "CVE-2021-36934",
+        "CVE-2021-1048",
+        "CVE-2021-22893",
+        "CAPEC-245",
+        "CWE-87",
+        "CWE-506"
+      ],
+      "n_traversal_nodes": 167,
+      "n_traversal_edges": 206,
+      "context_chars": 10816,
+      "n_context_items": 50,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 46
+    },
+    {
+      "id": "q05",
+      "category": "entity_lookup",
+      "question": "What is CWE-79?",
+      "query_type": "definition",
+      "seeds": [
+        "CWE-79",
+        "CWE-390",
+        "CWE-684",
+        "CWE-449",
+        "CWE-209",
+        "CWE-489",
+        "CWE-364",
+        "CWE-440",
+        "CVE-2014-0722",
+        "CVE-2024-7965",
+        "CVE-2024-7971",
+        "CVE-2017-7921"
+      ],
+      "n_traversal_nodes": 105,
+      "n_traversal_edges": 119,
+      "context_chars": 10765,
+      "n_context_items": 46,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 23
+    },
+    {
+      "id": "q06",
+      "category": "relationship",
+      "question": "What attack patterns exploit CWE-79?",
+      "query_type": "multihop",
+      "seeds": [
+        "CWE-79",
+        "CWE-290",
+        "CWE-516",
+        "CWE-592",
+        "CVE-2017-7921",
+        "CWE-305",
+        "CVE-2024-7971",
+        "CVE-2024-7965",
+        "CWE-360",
+        "CWE-301",
+        "CAPEC-491",
+        "CVE-2023-7028"
+      ],
+      "n_traversal_nodes": 95,
+      "n_traversal_edges": 101,
+      "context_chars": 10705,
+      "n_context_items": 43,
+      "n_expected_edges": 6,
+      "graph_edges_found": 6,
+      "prompt_edges_found": 0,
+      "missing_edges": [
+        {
+          "edge": "CWE-79 -EXPLOITED_BY-> CAPEC-63",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "CWE-79 -EXPLOITED_BY-> CAPEC-85",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "CWE-79 -EXPLOITED_BY-> CAPEC-209",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "CWE-79 -EXPLOITED_BY-> CAPEC-588",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "CWE-79 -EXPLOITED_BY-> CAPEC-591",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "CWE-79 -EXPLOITED_BY-> CAPEC-592",
+          "in_traversal": true,
+          "in_prompt": false
+        }
+      ],
+      "expected_gaps": [],
+      "n_gaps": 22
+    },
+    {
+      "id": "q07",
+      "category": "entity_lookup",
+      "question": "What is CWE-502?",
+      "query_type": "definition",
+      "seeds": [
+        "CWE-502",
+        "CWE-506",
+        "CWE-602",
+        "CWE-187",
+        "CWE-7",
+        "CWE-532",
+        "CWE-542",
+        "CWE-1127",
+        "CWE-92",
+        "CVE-2021-44832",
+        "CWE-373",
+        "CWE-1187"
+      ],
+      "n_traversal_nodes": 159,
+      "n_traversal_edges": 203,
+      "context_chars": 10778,
+      "n_context_items": 55,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 43
+    },
+    {
+      "id": "q08",
+      "category": "relationship",
+      "question": "Which CAPEC patterns relate to CWE-502?",
+      "query_type": "multihop",
+      "seeds": [
+        "CWE-502",
+        "CAPEC-491",
+        "CAPEC-602",
+        "CAPEC-241",
+        "CAPEC-411",
+        "CAPEC-405",
+        "CAPEC-106",
+        "CAPEC-264",
+        "CAPEC-269",
+        "CWE-1121",
+        "CWE-501",
+        "CWE-506"
+      ],
+      "n_traversal_nodes": 80,
+      "n_traversal_edges": 80,
+      "context_chars": 9870,
+      "n_context_items": 48,
+      "n_expected_edges": 1,
+      "graph_edges_found": 1,
+      "prompt_edges_found": 0,
+      "missing_edges": [
+        {
+          "edge": "CWE-502 -EXPLOITED_BY-> CAPEC-586",
+          "in_traversal": true,
+          "in_prompt": false
+        }
+      ],
+      "expected_gaps": [],
+      "n_gaps": 11
+    },
+    {
+      "id": "q09",
+      "category": "relationship",
+      "question": "Which ATT&CK techniques map to CAPEC-1?",
+      "query_type": "multihop",
+      "seeds": [
+        "CAPEC-1",
+        "CAPEC-435",
+        "CAPEC-235",
+        "CAPEC-451",
+        "CAPEC-315",
+        "CAPEC-214",
+        "CAPEC-621",
+        "CAPEC-570",
+        "CAPEC-466",
+        "T1104",
+        "CWE-1476",
+        "CWE-1316"
+      ],
+      "n_traversal_nodes": 43,
+      "n_traversal_edges": 31,
+      "context_chars": 9857,
+      "n_context_items": 33,
+      "n_expected_edges": 1,
+      "graph_edges_found": 1,
+      "prompt_edges_found": 1,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 11
+    },
+    {
+      "id": "q10",
+      "category": "relationship",
+      "question": "What mitigations exist for T1190?",
+      "query_type": "multihop",
+      "seeds": [
+        "T1190",
+        "M1055",
+        "M1056",
+        "CAPEC-517",
+        "M1035",
+        "T1490",
+        "M1033",
+        "CWE-1329",
+        "T1008",
+        "T1584.004",
+        "CWE-400",
+        "CWE-1299"
+      ],
+      "n_traversal_nodes": 200,
+      "n_traversal_edges": 474,
+      "context_chars": 9434,
+      "n_context_items": 29,
+      "n_expected_edges": 8,
+      "graph_edges_found": 8,
+      "prompt_edges_found": 0,
+      "missing_edges": [
+        {
+          "edge": "T1190 -MITIGATED_BY-> M1016",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1190 -MITIGATED_BY-> M1026",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1190 -MITIGATED_BY-> M1030",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1190 -MITIGATED_BY-> M1035",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1190 -MITIGATED_BY-> M1037",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1190 -MITIGATED_BY-> M1048",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1190 -MITIGATED_BY-> M1050",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1190 -MITIGATED_BY-> M1051",
+          "in_traversal": true,
+          "in_prompt": false
+        }
+      ],
+      "expected_gaps": [],
+      "n_gaps": 6
+    },
+    {
+      "id": "q11",
+      "category": "relationship",
+      "question": "Which groups use T1190?",
+      "query_type": "multihop",
+      "seeds": [
+        "T1190",
+        "G1018",
+        "G0090",
+        "G0028",
+        "G0051",
+        "G1008",
+        "G0121",
+        "G0062",
+        "G0005",
+        "T1069.001",
+        "T1069.002",
+        "T1111"
+      ],
+      "n_traversal_nodes": 200,
+      "n_traversal_edges": 589,
+      "context_chars": 9259,
+      "n_context_items": 32,
+      "n_expected_edges": 4,
+      "graph_edges_found": 4,
+      "prompt_edges_found": 0,
+      "missing_edges": [
+        {
+          "edge": "T1190 -USED_BY-> G0001",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1190 -USED_BY-> G0007",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1190 -USED_BY-> G0016",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1190 -USED_BY-> G0034",
+          "in_traversal": true,
+          "in_prompt": false
+        }
+      ],
+      "expected_gaps": [],
+      "n_gaps": 4
+    },
+    {
+      "id": "q12",
+      "category": "entity_lookup",
+      "question": "What is mitigation M1051?",
+      "query_type": "definition",
+      "seeds": [
+        "M1051",
+        "M1055",
+        "M1056",
+        "M1019",
+        "G0051",
+        "G1048",
+        "M1040",
+        "G0025",
+        "G1018",
+        "M1031",
+        "M1050",
+        "M1013"
+      ],
+      "n_traversal_nodes": 200,
+      "n_traversal_edges": 494,
+      "context_chars": 9245,
+      "n_context_items": 31,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 4
+    },
+    {
+      "id": "q13",
+      "category": "relationship",
+      "question": "What techniques does group G0016 use?",
+      "query_type": "multihop",
+      "seeds": [
+        "G0016",
+        "G0023",
+        "G0080",
+        "G1016",
+        "G0036",
+        "G0040",
+        "T1615",
+        "G0020",
+        "G0100",
+        "G0051",
+        "T1684",
+        "CAPEC-384"
+      ],
+      "n_traversal_nodes": 200,
+      "n_traversal_edges": 542,
+      "context_chars": 9282,
+      "n_context_items": 30,
+      "n_expected_edges": 3,
+      "graph_edges_found": 3,
+      "prompt_edges_found": 0,
+      "missing_edges": [
+        {
+          "edge": "T1190 -USED_BY-> G0016",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1078 -USED_BY-> G0016",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1059.001 -USED_BY-> G0016",
+          "in_traversal": true,
+          "in_prompt": false
+        }
+      ],
+      "expected_gaps": [],
+      "n_gaps": 4
+    },
+    {
+      "id": "q14",
+      "category": "filter",
+      "question": "Which Log4j CVEs are known to be exploited?",
+      "query_type": "lookup",
+      "seeds": [
+        "CVE-2021-44228",
+        "CVE-2021-45046",
+        "CVE-2021-1906",
+        "CVE-2021-1782",
+        "CVE-2021-1879",
+        "CVE-2021-3100",
+        "CVE-2022-0070",
+        "CVE-2019-17571",
+        "CVE-2017-5645",
+        "CAPEC-106",
+        "T1210",
+        "CAPEC-264"
+      ],
+      "n_traversal_nodes": 159,
+      "n_traversal_edges": 185,
+      "context_chars": 10752,
+      "n_context_items": 47,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 44
+    },
+    {
+      "id": "q15",
+      "category": "multi_hop",
+      "question": "Mitigations for the weaknesses behind Log4Shell and groups using related techniques",
+      "query_type": "multihop",
+      "seeds": [
+        "CVE-2021-44228",
+        "CVE-2021-45046",
+        "CVE-2022-23302",
+        "CVE-2021-4104",
+        "CVE-2023-26464",
+        "CVE-2019-17571",
+        "CVE-2021-45105",
+        "CVE-2021-3100",
+        "CVE-2021-44832",
+        "CAPEC-187",
+        "CAPEC-214",
+        "G0028"
+      ],
+      "n_traversal_nodes": 199,
+      "n_traversal_edges": 304,
+      "context_chars": 10704,
+      "n_context_items": 46,
+      "n_expected_edges": 4,
+      "graph_edges_found": 4,
+      "prompt_edges_found": 2,
+      "missing_edges": [
+        {
+          "edge": "CWE-400 -EXPLOITED_BY-> CAPEC-227",
+          "in_traversal": true,
+          "in_prompt": false
+        },
+        {
+          "edge": "T1499 -MITIGATED_BY-> M1037",
+          "in_traversal": true,
+          "in_prompt": false
+        }
+      ],
+      "expected_gaps": [
+        "No ATT&CK technique is mapped from CAPEC-586 in the loaded CAPEC/ATT&CK data.",
+        "No threat group is reported using T1574.007 in the loaded data."
+      ],
+      "n_gaps": 47
+    },
+    {
+      "id": "q16",
+      "category": "backward_filter",
+      "question": "Which KEV CVEs with CWE-79 exist?",
+      "query_type": "lookup",
+      "seeds": [
+        "CWE-79",
+        "CVE-2021-1879",
+        "CVE-2024-7971",
+        "CVE-2024-7965",
+        "CVE-2021-1906",
+        "CVE-2021-3199",
+        "CVE-2021-40870",
+        "CVE-2021-31979",
+        "CVE-2021-36942",
+        "CWE-390",
+        "CWE-489",
+        "CWE-304"
+      ],
+      "n_traversal_nodes": 20,
+      "n_traversal_edges": 8,
+      "context_chars": 10025,
+      "n_context_items": 35,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [
+        "The loaded graph contains no CVE with HAS_WEAKNESS->CWE-79 among KEV entries; the NVD weakness coverage is limited (43 CVEs)."
+      ],
+      "n_gaps": 18
+    },
+    {
+      "id": "q17",
+      "category": "relationship",
+      "question": "Which packages are affected by CVE-2021-44228?",
+      "query_type": "lookup",
+      "seeds": [
+        "CVE-2021-44228",
+        "CVE-2021-44207",
+        "CVE-2021-44529",
+        "CVE-2023-44221",
+        "CVE-2021-43226",
+        "CVE-2022-44698",
+        "CVE-2021-1905",
+        "CVE-2021-44515",
+        "CVE-2022-44877",
+        "CAPEC-449",
+        "CWE-1329",
+        "CAPEC-451"
+      ],
+      "n_traversal_nodes": 130,
+      "n_traversal_edges": 135,
+      "context_chars": 10789,
+      "n_context_items": 45,
+      "n_expected_edges": 1,
+      "graph_edges_found": 1,
+      "prompt_edges_found": 0,
+      "missing_edges": [
+        {
+          "edge": "CVE-2021-44228 -AFFECTS-> pkg:maven/org.apache.logging.log4j/log4j-core",
+          "in_traversal": true,
+          "in_prompt": false
+        }
+      ],
+      "expected_gaps": [],
+      "n_gaps": 47
+    },
+    {
+      "id": "q18",
+      "category": "analytics",
+      "question": "Which CVEs have EPSS > 0.9?",
+      "query_type": "analytics",
+      "seeds": [
+        "CVE-2009-0927",
+        "CVE-2009-3953",
+        "CVE-2009-3129",
+        "CVE-2021-20090",
+        "CVE-2009-1862",
+        "CVE-2016-0099",
+        "CVE-2020-8193",
+        "CVE-2021-31199",
+        "T1216.001",
+        "T1037.004",
+        "T1584.003",
+        "CWE-1111"
+      ],
+      "n_traversal_nodes": 47,
+      "n_traversal_edges": 10,
+      "context_chars": 9071,
+      "n_context_items": 29,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 1
+    },
+    {
+      "id": "q19",
+      "category": "path",
+      "question": "What is the path between CWE-502 and any ATT&CK technique?",
+      "query_type": "multihop",
+      "seeds": [
+        "CWE-502",
+        "CWE-516",
+        "CWE-544",
+        "CWE-304",
+        "CWE-1476",
+        "CWE-1332",
+        "CWE-1053",
+        "CWE-5",
+        "CWE-1292",
+        "T1574.009",
+        "CAPEC-615",
+        "G0052"
+      ],
+      "n_traversal_nodes": 78,
+      "n_traversal_edges": 118,
+      "context_chars": 9885,
+      "n_context_items": 45,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [
+        "CWE-502 -> CAPEC-586 exists, but CAPEC-586 has no MAPS_TO technique in this CAPEC release, so no CWE-502 -> Technique path exists in the loaded graph."
+      ],
+      "n_gaps": 11
+    },
+    {
+      "id": "q20",
+      "category": "analytics",
+      "question": "Which techniques have the most mitigations?",
+      "query_type": "analytics",
+      "seeds": [
+        "M1055",
+        "M1056",
+        "CAPEC-416",
+        "M1013",
+        "CAPEC-583",
+        "M1040",
+        "CAPEC-391",
+        "T1550.003",
+        "M1018",
+        "CWE-749",
+        "CWE-1118",
+        "CAPEC-425"
+      ],
+      "n_traversal_nodes": 200,
+      "n_traversal_edges": 406,
+      "context_chars": 10216,
+      "n_context_items": 27,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 17
+    },
+    {
+      "id": "q21",
+      "category": "trap",
+      "question": "Does Group G0016 have anything to do with CVE-2021-44228?",
+      "query_type": "lookup",
+      "seeds": [
+        "G0016",
+        "CVE-2021-44228",
+        "CVE-2021-44207",
+        "CVE-2021-30116",
+        "CVE-2021-1906",
+        "CVE-2021-44077",
+        "CVE-2021-31207",
+        "CVE-2021-41773",
+        "CVE-2021-36934",
+        "CVE-2021-21220",
+        "G1018",
+        "G0028"
+      ],
+      "n_traversal_nodes": 200,
+      "n_traversal_edges": 343,
+      "context_chars": 10792,
+      "n_context_items": 46,
+      "n_expected_edges": 0,
+      "graph_edges_found": 0,
+      "prompt_edges_found": 0,
+      "missing_edges": [],
+      "expected_gaps": [],
+      "n_gaps": 46
+    }
+  ],
+  "totals": {
+    "questions": 21,
+    "expected_edges": 32,
+    "graph_edges_found": 32,
+    "prompt_edges_found": 7,
+    "questions_with_edges": 9,
+    "questions_all_edges_in_prompt": 2,
+    "questions_all_edges_in_traversal": 9
+  }
+}

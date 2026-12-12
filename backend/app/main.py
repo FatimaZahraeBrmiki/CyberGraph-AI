@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import threading
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -20,7 +21,7 @@ from app.config import get_settings
 from app.db.neo4j_client import close_driver, init_driver
 from app.services.embedding import get_embedding_service
 from app.services.ingestion_manager import IngestionManager
-from app.services.llm import LLMUnavailable, OllamaClient
+from app.services.llm import LLMUnavailable, build_llm
 from app.services.rag import RAGService
 from app.services.retrieval import GraphService, Retriever
 from app.services.traversal import GraphExpander
@@ -37,6 +38,21 @@ def _configure_logging() -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
+def _prewarm_embeddings(embedding) -> None:
+    """Load the embedding model before the first user question.
+
+    Without this, the first chat request after a restart pays the model load
+    (measured at ~77 s on this machine) inside its retrieval budget.
+    """
+    log = logging.getLogger("app")
+    started = time.time()
+    try:
+        embedding.embed_query("warm-up")
+        log.info("embedding model ready in %.1fs", time.time() - started)
+    except Exception:  # noqa: BLE001 - warm-up must never block startup
+        log.exception("embedding warm-up failed")
+
+
 def _error(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}})
 
@@ -49,7 +65,7 @@ async def lifespan(app: FastAPI):
     graph_service = GraphService(driver, embedding)
     retriever = Retriever(driver, embedding)
     expander = GraphExpander(driver)
-    llm = OllamaClient()
+    llm = build_llm()
     app.state.graph = graph_service
     app.state.retriever = retriever
     app.state.expander = expander
@@ -57,8 +73,15 @@ async def lifespan(app: FastAPI):
     app.state.rag = RAGService(retriever, expander, graph_service, llm)
     app.state.ingestion = IngestionManager(graph_service)
     app.state.started_at = time.time()
+    threading.Thread(
+        target=_prewarm_embeddings, args=(embedding,), name="embedding-warmup", daemon=True
+    ).start()
     logging.getLogger("app").info(
-        "CyberGraph AI %s started (Neo4j %s, Ollama %s)", settings.version, settings.neo4j_uri, settings.ollama_url
+        "CyberGraph AI %s started (Neo4j %s, LLM %s %s)",
+        settings.version,
+        settings.neo4j_uri,
+        settings.llm_provider,
+        settings.gemini_model if settings.llm_provider == "gemini" else settings.ollama_model,
     )
     try:
         yield

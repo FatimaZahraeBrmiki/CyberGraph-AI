@@ -23,6 +23,15 @@ Future<void> openExternalUrl(BuildContext context, String? rawUrl) async {
   }
 }
 
+/// True only for absolute http(s) URLs. Used to decide whether an evidence
+/// citation can be opened as a source link.
+bool isExternalWebUrl(String? rawUrl) {
+  final url = rawUrl?.trim() ?? '';
+  if (url.isEmpty) return false;
+  final uri = Uri.tryParse(url);
+  return uri != null && (uri.isScheme('http') || uri.isScheme('https'));
+}
+
 void _notify(BuildContext context, String message) {
   if (!context.mounted) return;
   ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(message)));

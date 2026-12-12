@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T10:38:20.600277+00:00",
+  "generated_at": "2026-12-12T18:57:28.881297+00:00",
   "passed": true,
   "failed_checks": 0,
   "checks": [
@@ -9,7 +9,7 @@
       "severity": "error",
       "detail": {
         "label": "CVE",
-        "count": 1842
+        "count": 1843
       }
     },
     {
@@ -72,7 +72,7 @@
       "severity": "error",
       "detail": {
         "type": "AFFECTS",
-        "count": 37
+        "count": 35
       }
     },
     {
@@ -90,7 +90,7 @@
       "severity": "error",
       "detail": {
         "type": "HAS_WEAKNESS",
-        "count": 43
+        "count": 44
       }
     },
     {
@@ -231,8 +231,8 @@
       "severity": "error",
       "detail": {
         "CVE": {
-          "embedded": 1842,
-          "nodes": 1842
+          "embedded": 1843,
+          "nodes": 1843
         },
         "CWE": {
           "embedded": 984,
@@ -283,7 +283,7 @@
         },
         {
           "label": "IngestionRun",
-          "count": 4
+          "count": 1
         }
       ]
     },

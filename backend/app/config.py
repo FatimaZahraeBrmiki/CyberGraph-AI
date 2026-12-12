@@ -8,7 +8,9 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, field_validator
+from typing import Literal
+
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -33,10 +35,15 @@ class Settings(BaseSettings):
     neo4j_password: str
     neo4j_database: str = "neo4j"
 
-    # --- Ollama --------------------------------------------------------
+    # --- LLM provider ---------------------------------------------------
+    # ``ollama`` keeps generation fully local; ``gemini`` uses Google AI Studio.
+    llm_provider: Literal["ollama", "gemini"] = "ollama"
     ollama_url: str = "http://localhost:11434"
     ollama_model: str = "llama3.2:3b"
     llm_timeout_seconds: float = 180.0
+    gemini_api_key: str | None = None
+    gemini_model: str = "gemini-2.0-flash"
+    gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
 
     # --- Embeddings ----------------------------------------------------
     embedding_model: str = "BAAI/bge-small-en-v1.5"
@@ -81,6 +88,14 @@ class Settings(BaseSettings):
         if not value:
             raise ValueError("secret must not be empty")
         return value
+
+    @model_validator(mode="after")
+    def _check_provider_secrets(self) -> "Settings":
+        if self.llm_provider == "gemini" and not (self.gemini_api_key or "").strip():
+            raise ValueError(
+                "gemini_api_key (GEMINI_API_KEY) is required when llm_provider=gemini"
+            )
+        return self
 
     @property
     def cors_origin_list(self) -> list[str]:

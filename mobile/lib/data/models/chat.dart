@@ -144,6 +144,17 @@ class ChatTimings {
       };
 }
 
+/// Keeps the first occurrence of every entry, preserving the original order.
+List<String> _dedupe(List<String> values) {
+  final seen = <String>{};
+  final result = <String>[];
+  for (final value in values) {
+    final key = value.trim();
+    if (key.isNotEmpty && seen.add(key)) result.add(value);
+  }
+  return result;
+}
+
 class ChatResponse {
   const ChatResponse({
     required this.conversationId,
@@ -172,14 +183,29 @@ class ChatResponse {
     return null;
   }
 
+  /// Reads the answer body from `answer_markdown`, the only field the backend
+  /// contract defines. Legacy aliases are accepted so an older backend cannot
+  /// produce an empty card, but the response records which key was used.
+  static String _readAnswerMarkdown(Map<String, dynamic> json) {
+    final primary = asString(json['answer_markdown']);
+    if (primary != null) return primary;
+    for (final alias in const ['answer', 'response', 'text']) {
+      final value = asString(json[alias]);
+      if (value != null) return value;
+    }
+    return '';
+  }
+
   factory ChatResponse.fromJson(Map<String, dynamic> json) {
     return ChatResponse(
       conversationId: asString(json['conversation_id']) ?? '',
-      answerMarkdown: asString(json['answer_markdown']) ?? '',
+      answerMarkdown: _readAnswerMarkdown(json),
       citations: asMapList(json['citations']).map(Citation.fromJson).toList(),
       graphPaths: asMapList(json['graph_paths']).map(GraphPathModel.fromJson).toList(),
-      gaps: asStringList(json['gaps']),
-      warnings: asStringList(json['warnings']),
+      // Retrieval warnings are merged into the gap list by the backend, so the
+      // same sentence can arrive twice; the reader only needs it once.
+      gaps: _dedupe(asStringList(json['gaps'])),
+      warnings: _dedupe(asStringList(json['warnings'])),
       timings: ChatTimings.fromJson(asMap(json['timings_ms'])),
       queryType: asString(json['query_type']),
     );
@@ -267,8 +293,10 @@ class ChatMessage {
       createdAt: DateTime.tryParse(asString(json['created_at']) ?? ''),
       citations: asMapList(json['citations']).map(Citation.fromJson).toList(),
       graphPaths: asMapList(json['graph_paths']).map(GraphPathModel.fromJson).toList(),
-      gaps: asStringList(json['gaps']),
-      warnings: asStringList(json['warnings']),
+      // Retrieval warnings are merged into the gap list by the backend, so the
+      // same sentence can arrive twice; the reader only needs it once.
+      gaps: _dedupe(asStringList(json['gaps'])),
+      warnings: _dedupe(asStringList(json['warnings'])),
       timings: ChatTimings.fromJson(asMap(json['timings_ms'])),
       queryType: asString(json['query_type']),
     );

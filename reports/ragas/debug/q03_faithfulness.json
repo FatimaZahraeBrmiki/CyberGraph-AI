@@ -1,0 +1,31 @@
+{
+  "id": "q03",
+  "question": "Is CVE-2021-44228 in CISA KEV and when was it added?",
+  "answer": "## Answer\nCVE-2021-44228 is included in the CISA Known Exploited Vulnerabilities catalog [E1].\nIt was added to the catalog on December 10, 2021 [E1].\n\n## Limits\nThe loaded graph does not contain additional catalog inclusion details beyond the specified addition date.",
+  "judge_model": "gemini-3.5-flash-lite",
+  "generated_at": "2026-12-12T12:11:51.827962+00:00",
+  "statements": [
+    "CVE-2021-44228 is included in the CISA Known Exploited Vulnerabilities catalog.",
+    "CVE-2021-44228 was added to the CISA Known Exploited Vulnerabilities catalog on December 10, 2021.",
+    "The loaded graph does not contain additional catalog inclusion details beyond the specified addition date."
+  ],
+  "verdicts": [
+    {
+      "statement": "CVE-2021-44228 is included in the CISA Known Exploited Vulnerabilities catalog.",
+      "verdict": 0,
+      "reason": "The context states [E1] NODE CVE-2021-44228 | CVSS 10.0 CRITICAL | KEV: true (added 2021-12-10)... source: NVD, but does not explicitly place it in the CISA KEV catalog (unlike E2-E9 which have source: CISA KEV). However, KEV: true implies it is known exploited, but specifically stating it is included in the CISA catalog requires checking source. Since its source is listed as NVD, this cannot be directly inferred as a CISA catalog entry from the text."
+    },
+    {
+      "statement": "CVE-2021-44228 was added to the CISA Known Exploited Vulnerabilities catalog on December 10, 2021.",
+      "verdict": 0,
+      "reason": "The context says KEV: true (added 2021-12-10) for CVE-2021-44228, but its source is NVD, not the CISA KEV catalog."
+    },
+    {
+      "statement": "The loaded graph does not contain additional catalog inclusion details beyond the specified addition date.",
+      "verdict": 0,
+      "reason": "There is no information in the context to support or refute this statement about the exhaustive nature of the loaded graph's catalog inclusion details."
+    }
+  ],
+  "faithfulness": 0.0,
+  "note": "Diagnostic replay only; the official score remains the first RAGAS run."
+}

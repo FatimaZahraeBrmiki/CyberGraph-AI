@@ -45,19 +45,19 @@ The backend uses the synchronous Neo4j driver behind async FastAPI endpoints and
 
 ## 3. Verified graph snapshot
 
-Snapshot ingested **2026-12-03**; Neo4j **5.26.9 Community**; embedding model **BAAI/bge-small-en-v1.5** (384 dimensions); local LLM **qwen3.5:4b** through Ollama.
+Snapshot ingested **2026-12-08 20:13→20:36 UTC**; Neo4j **5.26.9 Community**; embedding model **BAAI/bge-small-en-v1.5** (384 dimensions); generation through **Gemini `gemini-3.1-flash-lite`** (OpenAI-compatible endpoint) with **`qwen3.5:0.8b`** through Ollama as the local fallback.
 
 | Node | Count | Relationships | Count |
 |---|---:|---|---:|
-| CVE | 1,842 | `HAS_WEAKNESS` | 43 |
+| CVE | 1,843 | `HAS_WEAKNESS` | 44 |
 | CWE | 984 | `EXPLOITED_BY` | 1,212 |
 | CAPEC | 615 | `MAPS_TO` | 256 |
 | Technique | 706 | `MITIGATED_BY` | 1,477 |
 | Mitigation | 44 | `USED_BY` | 4,815 |
-| Group | 178 | `AFFECTS` | 37 |
+| Group | 178 | `AFFECTS` | 35 |
 | Package | 13 | | |
 
-All 7,840 relationships carry non-empty `source` and `confidence`; this snapshot uses the confidence value `official` only. The full machine-readable validation is in [`reports/graph-validation.json`](reports/graph-validation.json).
+4,383 data nodes plus 1 `IngestionRun` node, and 7,839 relationships. All relationships carry non-empty `source` and `confidence`; this snapshot uses the confidence value `official` only. The full machine-readable validation is in [`reports/graph-validation.json`](reports/graph-validation.json).
 
 ### Graph shape
 
@@ -80,17 +80,17 @@ All data was downloaded from the official project URLs on **2026-12-03** and sto
 
 | Source | Official URL | Version / date | Loaded in snapshot |
 |---|---|---|---|
-| NVD CVE API 2.0 | <https://nvd.nist.gov/developers/vulnerabilities> | snapshot `2026-12-03T11:14:57Z` | 34 full CVE records; 43 CWE mappings |
+| NVD CVE API 2.0 | <https://nvd.nist.gov/developers/vulnerabilities> | last sync `2026-12-08T20:14:12Z` | 35 full CVE records; 44 CWE mappings |
 | MITRE CWE | <https://cwe.mitre.org/data/downloads.html> | CWE 5.0, 2026-10-28 | 984 weaknesses |
 | MITRE CAPEC | <https://capec.mitre.org/data/downloads.html> | CAPEC 3.9, 2023-01-24 | 615 attack patterns |
 | MITRE ATT&CK Enterprise | <https://github.com/mitre-attack/attack-stix-data> | Enterprise 20.1, modified 2026-11-05 | 706 techniques, 44 mitigations, 178 groups |
 | CISA KEV | <https://www.cisa.gov/known-exploited-vulnerabilities-catalog> | catalog 2026.11.30, released 2026-11-30 | 1,810 KEV entries |
-| FIRST EPSS | <https://www.first.org/epss/> | model `v2026.06.15`, scores 2026-12-02 | 1,842 CVEs enriched |
-| OSV | <https://osv.dev/> | live API, fetched 2026-12-03 | 13 Maven packages; 37 `AFFECTS` edges |
+| FIRST EPSS | <https://www.first.org/epss/> | model `v2026.06.15`, scores 2026-12-02 | 1,843 CVEs enriched |
+| OSV | <https://osv.dev/> | live API | 13 Maven packages; 35 `AFFECTS` edges |
 
-**NVD coverage is the main data limitation.** No NVD API key was available, so the snapshot fetched 34 full records with the `log4j` keyword and created 1,808 KEV-only placeholder CVE nodes. The 43 `HAS_WEAKNESS` edges only cover the CVEs with full NVD data. The UI and benchmark treat missing mappings as GAPs; they do not infer them.
+**NVD coverage is the main data limitation.** No NVD API key was available, so the snapshot fetched 35 full records with the `log4j` keyword and created 1,808 KEV-only placeholder CVE nodes. The 44 `HAS_WEAKNESS` edges only cover the CVEs with full NVD data. The UI and benchmark treat missing mappings as GAPs; they do not infer them.
 
-The OSV run deliberately used `--limit 30` selected CVEs, yielding 13 unique packages and 37 edges. It is not full-ecosystem coverage.
+The OSV run deliberately used `--limit 30` selected CVEs, yielding 13 unique packages and 35 edges. It is not full-ecosystem coverage.
 
 The local hashes for the five downloaded files are recorded in [`reports/graph-validation.json`](reports/graph-validation.json) indirectly through the manifest; the sample verifier reads the same raw files. Example source hashes:
 
@@ -108,11 +108,11 @@ EPSS    97ed7c54b16e8d6b5315f19eba1dc59ca1cccd2c1ddd581032f61dcaa8dbb2d6
 
 - Python **3.11 or 3.12**
 - Neo4j **5.26 Community** (Docker Compose is provided; a local install also works)
-- [Ollama](https://ollama.com/) with one chat model pulled, e.g. `qwen3.5:4b`
+- [Ollama](https://ollama.com/) with one chat model pulled, e.g. `qwen3.5:0.8b` (only needed when `LLM_PROVIDER=ollama`)
 - Flutter **3.50+** for the client (optional for backend-only work)
 - Java 17/21 only if running Neo4j natively
 
-CPU-only generation is slow: a grounded answer can take roughly 2-7 minutes with a 4B model.
+With `LLM_PROVIDER=gemini` a grounded answer takes **5.0 s** end to end (retrieval 0.2-0.4 s, expansion 0.4-0.6 s, generation 1.4-1.8 s). CPU-only generation with the local model is slower. The backend pre-warms the embedding model in a background thread at startup (ready in 11.3 s inside the container), so the first request is no longer penalised.
 
 ---
 
@@ -146,9 +146,11 @@ Native Neo4j fallback (used for the verification run in this repository):
 Pull and smoke-test the model:
 
 ```bash
-ollama pull qwen3.5:4b
-ollama run qwen3.5:4b "Say OK"
+ollama pull qwen3.5:0.8b
+ollama run qwen3.5:0.8b "Say OK"
 ```
+
+To use Gemini instead, set `LLM_PROVIDER=gemini`, `GEMINI_API_KEY` and `GEMINI_MODEL=gemini-3.1-flash-lite` in `.env`; Ollama is then only used for the health check.
 
 ### 6.3 Install the backend
 
@@ -162,7 +164,7 @@ python -m app.db.init_schema
 
 ### 6.4 Ingest data
 
-Fast snapshot matching this repository (no NVD API key; 34 full NVD records + KEV stubs):
+Fast snapshot matching this repository (no NVD API key; 35 full NVD records + KEV stubs):
 
 ```bash
 python -m app.ingestion.cli \
@@ -189,7 +191,7 @@ python scripts/verify_samples.py --json reports/sample-verification.json
 cd backend && python -m pytest -q
 ```
 
-Expected: graph validation passes with zero failed hard checks; sample verification covers 10 CVE, 5 CWE, 5 CAPEC, 5 Technique and 5 relationships per type; pytest is green.
+Expected: graph validation passes with zero failed hard checks; sample verification reports `55/55 checks passed`; pytest reports **77 passed**. The same commands were re-run for this revision and are recorded in [`RAPPORT_TESTS.md`](RAPPORT_TESTS.md).
 
 ### 6.6 Run the API
 
@@ -197,6 +199,8 @@ Expected: graph validation passes with zero failed hard checks; sample verificat
 cd backend
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
+
+Or with Docker: `docker compose up -d --build backend` (bound to `127.0.0.1:8000` on the host).
 
 Health is public; all other endpoints require `X-API-Key` (admin endpoints require `X-Admin-Key`):
 
@@ -220,7 +224,8 @@ Swagger UI: <http://localhost:8000/docs>
 | `NEO4J_USER` / `NEO4J_PASSWORD` | Neo4j credentials | required |
 | `NEO4J_DATABASE` | Database name | `neo4j` |
 | `OLLAMA_URL` | Ollama base URL | `http://localhost:11434` |
-| `OLLAMA_MODEL` | Local chat model | `qwen3.5:4b` |
+| `OLLAMA_MODEL` | Local chat model | `qwen3.5:0.8b` |
+| `GEMINI_MODEL` | Gemini chat model (`LLM_PROVIDER=gemini`) | `gemini-2.0-flash` (the snapshot here used `gemini-3.1-flash-lite`) |
 | `LLM_TIMEOUT_SECONDS` | Generation timeout | `600` for CPU |
 | `EMBEDDING_MODEL` | Sentence-transformers model | `BAAI/bge-small-en-v1.5` |
 | `EMBEDDING_DIMENSIONS` | Must match indexes | `384` |
@@ -331,7 +336,7 @@ Results for the frozen 24-question benchmark ([`reports/benchmark.json`](reports
 | Property / count verification | **1.000** |
 | No-path and no-direct-edge traps | **1.000** |
 | Unverified returned path edges | **0** |
-| Latency p50 / p95 | **705 ms / 1,540 ms** |
+| Latency p50 / p95 | **1,396 ms / 2,419 ms** |
 
 Benchmark questions and expected values are frozen from Cypher in [`backend/tests/eval/benchmark.yaml`](backend/tests/eval/benchmark.yaml). Live chat spot checks for Q21-Q24 can be run with:
 
@@ -341,13 +346,13 @@ python backend/tests/eval/run_benchmark.py --chat-ids q21 q22 q23 q24
 
 ### Test status
 
-- Backend: `37 passed` (fake Neo4j/Ollama, deterministic).
-- Flutter: `21 passed` unit/widget tests; `flutter analyze` clean.
-- Live FastAPI contract: 6/6 tests passed against the running backend.
+- Backend: **77 passed**, 0 failed, 0 errors (fake Neo4j/Ollama, 3.3 s, `pytest_junit.xml`).
+- Flutter: **26 passed, 1 skipped**; `flutter analyze` reports `No issues found!`
+- End-to-end integration: **10/10 scenarios** against the running API and the real graph ([`reports/integration-scenarios.json`](reports/integration-scenarios.json)).
 - Flutter release web build: successful.
 - Android emulator/physical-device UI flow: **not executed in this environment** (no Android SDK/AVD and no attached phone). This remains an acceptance GAP rather than a claimed pass.
 
-See [`docs/CHAPTER16_VALIDATION.md`](docs/CHAPTER16_VALIDATION.md) for the item-by-item Chapter 16 checklist.
+Every count above was re-measured for this revision; details, including the anomalies found, are in [`RAPPORT_TESTS.md`](RAPPORT_TESTS.md).
 
 ---
 
@@ -367,15 +372,15 @@ See [`docs/CHAPTER16_VALIDATION.md`](docs/CHAPTER16_VALIDATION.md) for the item-
 
 ## 12. Limitations and known GAPs
 
-1. **NVD coverage is partial.** 1,808 of 1,842 CVE nodes are KEV stubs without descriptions or weaknesses. Only 43 `HAS_WEAKNESS` edges exist. This is the largest limitation of the snapshot.
+1. **NVD coverage is partial.** 1,808 of 1,843 CVE nodes are KEV stubs without descriptions or weaknesses. Only 44 `HAS_WEAKNESS` edges exist. This is the largest limitation of the snapshot.
 2. **CAPEC mapping gaps are real.** For example, CWE-502 maps to CAPEC-586, but CAPEC-586 has no `MAPS_TO` edge in CAPEC 3.9; therefore no CWE-502 → Technique path exists. The API returns no path plus a GAP.
 3. **No Group-to-CVE attribution.** The schema has no such edge. Shared techniques/CAPECs are inferences, not proof; Q21 is handled deterministically.
 4. **Orphan nodes remain.** 1,810 CVE, 645 CWE, 132 CAPEC, 26 Technique and 4 Group nodes have no relationship in this snapshot. The graph is intentionally not padded with invented edges.
 5. **ATT&CK scope is Enterprise only.** ICS and Mobile matrices are not ingested.
-6. **OSV scope is small.** 30 CVEs were queried, producing 13 packages and 37 `AFFECTS` edges; this is not a complete dependency inventory.
+6. **OSV scope is small.** 30 CVEs were queried, producing 13 packages and 35 `AFFECTS` edges; this is not a complete dependency inventory.
 7. **NVD keyword `log4j` biases the full-record sample.** It is useful for the Log4Shell demonstration, not a representative vulnerability sample.
-8. **LLM quality varies.** The local 4B model can be slow and may phrase evidence imperfectly. Retrieval, citations and deterministic guards are tested; generated prose is not a substitute for the cited sources.
-9. **Docker verification was not executed here.** Compose configuration is present and schema-compatible, but the live run used Neo4j 5.26.9 natively because the Docker daemon was unavailable.
+8. **LLM quality varies.** Generated prose may name an identifier that the evidence does not contain (observed with CWE-78); the validator flags it in `warnings` and no false citation is produced. Retrieval, citations and deterministic guards are tested; generated prose is not a substitute for the cited sources.
+9. **Docker is verified, with reservations.** `docker compose up -d` was run for this revision: both containers came up, Neo4j reported healthy and the API served the same 4,384-node graph. The backend image was started from its existing build (`./backend/app` is bind-mounted read-only, so it runs the current code); a full `--build` was not exercised here.
 10. **Mobile device acceptance is unverified.** Flutter analyze/tests, live API contract tests and a release web build passed, but no Android emulator or physical-device UI run was possible.
 11. **Freshness.** KEV/EPSS/NVD should be refreshed regularly (`kev epss nvd-incremental`); MITRE vocabularies should be refreshed when upstream releases new versions.
 12. **Dataset licensing.** NVD and KEV are public US-government data; EPSS requires attribution; MITRE data is subject to MITRE terms; OSV entries retain per-source licences. Verify before redistribution.
@@ -401,7 +406,10 @@ mobile/
 scripts/
   validate_graph.py Graph integrity/provenance/index validation
   verify_samples.py Source-fidelity sample verification
-reports/            validation, benchmark and sample reports
+  integration_scenarios.py 10 end-to-end scenarios against the running API
+  context_precision.py Deterministic context-utilisation diagnostic
+docs/               design and validation notes
+reports/            validation, benchmark, integration and RAGAS reports
 docker-compose.yml  Neo4j + backend
 .env.example        configuration template
 ```
@@ -425,6 +433,25 @@ cd backend && python -m pytest -q
 
 # Full benchmark
 cd .. && python backend/tests/eval/run_benchmark.py --strict --output reports/benchmark
+
+# End-to-end scenarios (needs the API running)
+python scripts/integration_scenarios.py
+
+# RAGAS evaluation (resumable)
+cd backend && .venv\Scripts\python.exe tests/eval/run_ragas.py --metrics faithfulness answer_relevancy context_recall --repeats 2 --checkpoint ..\reports\ragas\v2\generation.jsonl --score-checkpoint ..\reports\ragas\v2\scores.jsonl --output ..\reports\ragas\v2
 ```
+
+### Documentation
+
+| Document | Content |
+| --- | --- |
+| [`README.md`](README.md) | This file: overview, setup, API, evaluation (English). |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Components, request lifecycle, graph model, design decisions (fr). |
+| [`GUIDE_INSTALLATION.md`](GUIDE_INSTALLATION.md) | Step-by-step installation from a clean machine (fr). |
+| [`GUIDE_UTILISATION.md`](GUIDE_UTILISATION.md) | Using the client, reading a cited answer, calling the API (fr). |
+| [`RAPPORT_TESTS.md`](RAPPORT_TESTS.md) | Test campaign: unit, integration, benchmark, Flutter, anomalies (fr). |
+| [`reports/ragas/RAPPORT_RAGAS_V2.md`](reports/ragas/RAPPORT_RAGAS_V2.md) | RAGAS V2 results and V1/V2 comparison (fr). |
+| [`LIMITATIONS.md`](LIMITATIONS.md) | Verified limitations, gaps and what is not claimed (fr). |
+| [`docs/CHAPTER16_VALIDATION.md`](docs/CHAPTER16_VALIDATION.md) | Chapter 16 acceptance checklist. |
 
 For a defensive-education deployment, keep the API and Neo4j bound to localhost or a trusted network and place HTTPS and authentication at the edge.

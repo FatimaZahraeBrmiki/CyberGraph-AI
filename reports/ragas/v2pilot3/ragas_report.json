@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-12T14:55:30.512632+00:00",
+  "status": "executed",
+  "provider": "gemini",
+  "generator_model": "gemini-3.1-flash-lite",
+  "judge_model": "gemini-3.5-flash-lite",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "questions": 2,
+  "run": {
+    "fingerprint": "e49819251ecab027",
+    "git_commit": "fa32f315080756031f1c2805a66c69ab2723045b",
+    "benchmark": "C:\\Users\\user\\AndroidStudioProjects\\p03\\backend\\tests\\eval\\benchmark.yaml",
+    "benchmark_sha256": "61d9be16e2687b5a2ef72cfcdc0b729f6ca321972483347d74d264dca561c022",
+    "dataset": "..\\reports\\ragas\\v2pilot3\\ragas_dataset.json",
+    "dataset_sha256": "8df6ff5446f2b94ef07ac81c8f3017ff63f65e8831accf03d80ddcdc1ef495d7",
+    "judge_temperature": 0.0,
+    "max_workers": 1,
+    "max_depth": 4,
+    "include_derived": false,
+    "metrics": [
+      "context_recall",
+      "faithfulness"
+    ],
+    "score_checkpoint": "..\\reports\\ragas\\v2pilot3\\scores.jsonl"
+  },
+  "by_category": {
+    "entity_lookup": {
+      "context_recall": 1.0,
+      "faithfulness": 0.9231
+    }
+  },
+  "ragas_version": "0.3.9",
+  "scored_questions": 2,
+  "repeats": 1,
+  "aggregate": {
+    "context_recall": 1.0,
+    "faithfulness": 0.9231
+  },
+  "aggregate_std": {
+    "context_recall": 0.0,
+    "faithfulness": 0.0
+  },
+  "coverage": {
+    "context_recall": 2,
+    "faithfulness": 2
+  },
+  "per_question": [
+    {
+      "id": "q01",
+      "category": "entity_lookup",
+      "question": "What is CVE-2021-44228 and why is it critical?",
+      "n_contexts": 44,
+      "n_citations": 10,
+      "query_type": "definition",
+      "context_recall": 1.0,
+      "faithfulness": 0.8462
+    },
+    {
+      "id": "q05",
+      "category": "entity_lookup",
+      "question": "What is CWE-79?",
+      "n_contexts": 36,
+      "n_citations": 7,
+      "query_type": "definition",
+      "context_recall": 1.0,
+      "faithfulness": 1.0
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"id": "q01", "metric": "faithfulness", "repeat": 0, "value": 0.8462, "fingerprint": "e49819251ecab027"}
+{"id": "q05", "metric": "faithfulness", "repeat": 0, "value": 1.0, "fingerprint": "e49819251ecab027"}
+{"id": "q01", "metric": "context_recall", "repeat": 0, "value": 1.0, "fingerprint": "e49819251ecab027"}
+{"id": "q05", "metric": "context_recall", "repeat": 0, "value": 1.0, "fingerprint": "e49819251ecab027"}

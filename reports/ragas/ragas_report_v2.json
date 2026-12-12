@@ -1,0 +1,438 @@
+{
+  "status": "executed",
+  "schema_version": 2,
+  "generated_at": "2026-12-12T19:11:05.960457+00:00",
+  "pipeline": {
+    "evaluator": "backend/tests/eval/run_ragas.py",
+    "ragas_version": "0.3.9",
+    "benchmark": "backend/tests/eval/benchmark.yaml",
+    "benchmark_sha256": "61d9be16e2687b5a2ef72cfcdc0b729f6ca321972483347d74d264dca561c022",
+    "dataset": "reports/ragas/v2/ragas_dataset.json",
+    "dataset_sha256": "83ac976a9495d5304d815889051989d8fce6654bb148438e7b57f68708a64f88",
+    "git_commit": "fa32f315080756031f1c2805a66c69ab2723045b",
+    "git_dirty": true,
+    "benchmark_questions": 24,
+    "scored_questions": 21,
+    "excluded_guard_questions": 3,
+    "run_fingerprint": "20c12527b9edc1f2",
+    "repeats": 2
+  },
+  "baseline_v1": {
+    "source": "reports/ragas/ragas_report.json",
+    "generator_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.5-flash-lite",
+    "same_model_for_generator_and_judge": true,
+    "repeats": 1,
+    "aggregate": {
+      "faithfulness": 0.8246,
+      "answer_relevancy": 0.7856,
+      "context_recall": 0.6643,
+      "llm_context_precision_with_reference": 0.2099
+    },
+    "coverage": {
+      "faithfulness": 21,
+      "answer_relevancy": 21,
+      "context_recall": 21,
+      "llm_context_precision_with_reference": 7
+    },
+    "context": {
+      "min": 8622,
+      "median": 8973,
+      "max": 9000,
+      "contexts_over_9000_chars": 0,
+      "contexts_total": 857,
+      "gap_lines": 507
+    }
+  },
+  "v2": {
+    "generator_model": "gemini-3.1-flash-lite",
+    "judge_model": "gemini-3.5-flash-lite",
+    "same_model_for_generator_and_judge": false,
+    "repeats": 2,
+    "aggregate": {
+      "answer_relevancy": 0.8401,
+      "context_recall": 0.7626,
+      "faithfulness": 0.7623
+    },
+    "aggregate_std": {
+      "answer_relevancy": 0.0007,
+      "context_recall": 0.0112,
+      "faithfulness": 0.0203
+    },
+    "coverage": {
+      "answer_relevancy": 21,
+      "context_recall": 21,
+      "faithfulness": 21
+    },
+    "by_category": {
+      "analytics": {
+        "answer_relevancy": 0.83,
+        "context_recall": 0.0,
+        "faithfulness": 0.8428
+      },
+      "backward_filter": {
+        "answer_relevancy": 0.0,
+        "context_recall": 0.8334,
+        "faithfulness": 1.0
+      },
+      "entity_lookup": {
+        "answer_relevancy": 0.9269,
+        "context_recall": 1.0,
+        "faithfulness": 0.8194
+      },
+      "filter": {
+        "answer_relevancy": 0.8791,
+        "context_recall": 0.8,
+        "faithfulness": 0.6667
+      },
+      "multi_hop": {
+        "answer_relevancy": 0.8396,
+        "context_recall": 0.4167,
+        "faithfulness": 1.0
+      },
+      "path": {
+        "answer_relevancy": 0.8576,
+        "context_recall": 0.6667,
+        "faithfulness": 1.0
+      },
+      "relationship": {
+        "answer_relevancy": 0.8716,
+        "context_recall": 0.8185,
+        "faithfulness": 0.6995
+      },
+      "trap": {
+        "answer_relevancy": 0.871,
+        "context_recall": 0.75,
+        "faithfulness": 0.1429
+      }
+    },
+    "context": {
+      "min": 7317,
+      "median": 7544,
+      "max": 7612,
+      "contexts_over_9000_chars": 0,
+      "contexts_total": 767,
+      "gap_lines": 507
+    },
+    "per_question": [
+      {
+        "id": "q01",
+        "category": "entity_lookup",
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.8527,
+        "context_recall": 1.0,
+        "delta": {
+          "faithfulness": 0.05,
+          "answer_relevancy": -0.0332,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q02",
+        "category": "relationship",
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.932,
+        "context_recall": 1.0,
+        "delta": {
+          "faithfulness": -0.1667,
+          "answer_relevancy": 0.0658,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q03",
+        "category": "entity_lookup",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9698,
+        "context_recall": 1.0,
+        "delta": {
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0672,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q04",
+        "category": "entity_lookup",
+        "faithfulness": 0.3333,
+        "answer_relevancy": 0.9982,
+        "context_recall": 1.0,
+        "delta": {
+          "faithfulness": -0.6667,
+          "answer_relevancy": -0.0018,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q05",
+        "category": "entity_lookup",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9225,
+        "context_recall": 1.0,
+        "delta": {
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0672,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q06",
+        "category": "relationship",
+        "faithfulness": 0.8445,
+        "answer_relevancy": 0.9316,
+        "context_recall": 1.0,
+        "delta": {
+          "faithfulness": 0.1778,
+          "answer_relevancy": 0.0458,
+          "context_recall": 0.875
+        }
+      },
+      {
+        "id": "q07",
+        "category": "entity_lookup",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8549,
+        "context_recall": 1.0,
+        "delta": {
+          "faithfulness": 0.0,
+          "answer_relevancy": -0.03,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q08",
+        "category": "relationship",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.886,
+        "context_recall": 1.0,
+        "delta": {
+          "faithfulness": 0.3333,
+          "answer_relevancy": 0.0495,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q09",
+        "category": "relationship",
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.9277,
+        "context_recall": 0.75,
+        "delta": {
+          "faithfulness": -0.25,
+          "answer_relevancy": 0.0239,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q10",
+        "category": "relationship",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.813,
+        "context_recall": 1.0,
+        "delta": {
+          "faithfulness": 0.0,
+          "answer_relevancy": -0.0707,
+          "context_recall": 0.9
+        }
+      },
+      {
+        "id": "q11",
+        "category": "relationship",
+        "faithfulness": 0.7613,
+        "answer_relevancy": 0.8195,
+        "context_recall": 0.7143,
+        "delta": {
+          "faithfulness": 0.0946,
+          "answer_relevancy": 0.8195,
+          "context_recall": 0.5714
+        }
+      },
+      {
+        "id": "q12",
+        "category": "entity_lookup",
+        "faithfulness": 0.8334,
+        "answer_relevancy": 0.9633,
+        "context_recall": 1.0,
+        "delta": {
+          "faithfulness": -0.1666,
+          "answer_relevancy": 0.0317,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q13",
+        "category": "relationship",
+        "faithfulness": 0.15,
+        "answer_relevancy": 0.7736,
+        "context_recall": 0.3333,
+        "delta": {
+          "faithfulness": -0.85,
+          "answer_relevancy": 0.7736,
+          "context_recall": 0.1666
+        }
+      },
+      {
+        "id": "q14",
+        "category": "filter",
+        "faithfulness": 0.6667,
+        "answer_relevancy": 0.8791,
+        "context_recall": 0.8,
+        "delta": {
+          "faithfulness": -0.3333,
+          "answer_relevancy": 0.1321,
+          "context_recall": -0.2
+        }
+      },
+      {
+        "id": "q15",
+        "category": "multi_hop",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8396,
+        "context_recall": 0.4167,
+        "delta": {
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0325,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q16",
+        "category": "backward_filter",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.0,
+        "context_recall": 0.8334,
+        "delta": {
+          "faithfulness": 0.0,
+          "answer_relevancy": -0.9135,
+          "context_recall": -0.1666
+        }
+      },
+      {
+        "id": "q17",
+        "category": "relationship",
+        "faithfulness": 0.5903,
+        "answer_relevancy": 0.8896,
+        "context_recall": 0.75,
+        "delta": {
+          "faithfulness": -0.1597,
+          "answer_relevancy": 0.0033,
+          "context_recall": 0.5
+        }
+      },
+      {
+        "id": "q18",
+        "category": "analytics",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8665,
+        "context_recall": 0.0,
+        "delta": {
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0842,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q19",
+        "category": "path",
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8576,
+        "context_recall": 0.6667,
+        "delta": {
+          "faithfulness": 0.0,
+          "answer_relevancy": -0.0376,
+          "context_recall": -0.3333
+        }
+      },
+      {
+        "id": "q20",
+        "category": "analytics",
+        "faithfulness": 0.6857,
+        "answer_relevancy": 0.7935,
+        "context_recall": 0.0,
+        "delta": {
+          "faithfulness": -0.3143,
+          "answer_relevancy": 0.0349,
+          "context_recall": 0.0
+        }
+      },
+      {
+        "id": "q21",
+        "category": "trap",
+        "faithfulness": 0.1429,
+        "answer_relevancy": 0.871,
+        "context_recall": 0.75,
+        "delta": {
+          "faithfulness": -0.0571,
+          "answer_relevancy": 0.0,
+          "context_recall": -0.25
+        }
+      }
+    ]
+  },
+  "code_changes": [
+    "backend/app/services/citations.py: question profile, tiered evidence selection, BFS distance, budget reserves, gap/note inside budget, omitted reporting, edge provenance, entity_ids from edge endpoints, field-level provenance labels, advisory claim checks",
+    "backend/app/services/llm.py: rewritten SYSTEM_PROMPT with an explicit epistemic contract",
+    "backend/app/services/rag.py: passes the processed query to the builder, aggregates context-budget and claim-check warnings",
+    "backend/tests/eval/run_ragas.py: per-metric checkpoint/resume, --repeats with std, run fingerprint, reproducibility metadata, independent judge warning, by_category",
+    "backend/tests/test_evidence_selection.py: 15 non-regression tests"
+  ],
+  "tests": {
+    "command": "cd backend; .\\.venv\\Scripts\\python.exe -m pytest tests/ -q",
+    "collected": 77,
+    "passed": 77,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": "pytest_junit.xml"
+  },
+  "reports": [
+    "reports/ragas/RAPPORT_RAGAS_V2.md",
+    "reports/ragas/v2/ragas_report.json",
+    "reports/ragas/context_precision.json",
+    "reports/ragas/AUDIT_TECHNIQUE.md",
+    "reports/ragas/OPTIMISATIONS_RAG.md"
+  ],
+  "comparison": {
+    "aggregate_delta": {
+      "faithfulness": -0.0623,
+      "answer_relevancy": 0.0545,
+      "context_recall": 0.0983
+    },
+    "median_question_delta": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0325,
+      "context_recall": 0.0
+    },
+    "questions_improved": {
+      "faithfulness": 5,
+      "answer_relevancy": 7,
+      "context_recall": 5
+    },
+    "questions_degraded": {
+      "faithfulness": 9,
+      "answer_relevancy": 2,
+      "context_recall": 4
+    },
+    "context_diagnostic": {
+      "measure": "deterministic: contexts mentioning an expected entity / contexts",
+      "v1_context_utilisation": 0.2827,
+      "v2_context_utilisation": 0.4864,
+      "v1_entity_coverage": 0.7373,
+      "v2_entity_coverage": 0.8374,
+      "questions_improved": 18,
+      "source": "reports/ragas/context_precision.json"
+    }
+  },
+  "excluded_metrics": {
+    "llm_context_precision_with_reference": "stalls on this host (no result after >5 min on a single question, twice); V1 covered only 7/21 questions",
+    "context_precision_nonllm": "requires rapidfuzz, absent from the virtualenv; PyPI unreachable from this machine"
+  },
+  "how_to_reproduce": {
+    "start_graph": [
+      "docker compose up -d",
+      "curl http://localhost:8000/api/health"
+    ],
+    "score": "cd backend; .\\.venv\\Scripts\\python.exe tests/eval/run_ragas.py --metrics faithfulness answer_relevancy context_recall --repeats 2 --chunk-size 4 --judge-model gemini-3.5-flash-lite --checkpoint ..\\reports\\ragas\\v2\\generation.jsonl --score-checkpoint ..\\reports\\ragas\\v2\\scores.jsonl --output ..\\reports\\ragas\\v2",
+    "context_diagnostic": "python scripts/context_precision.py --dataset reports/ragas/ragas_dataset.json --dataset reports/ragas/v2/ragas_dataset.json --json reports/ragas/context_precision.json"
+  }
+}
